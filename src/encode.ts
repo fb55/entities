@@ -171,6 +171,9 @@ const numericReference = (cp: number) => `&#${cp};`;
  *
  * If a character has no equivalent entity, a numeric decimal reference
  * (eg. `&#252;`) will be used.
+ * C1 controls (U+0080–U+009F) are written as numeric references, and HTML
+ * decoding maps 27 of those references to Windows-1252 characters, so they do
+ * not round-trip; `escapeUTF8` leaves the controls as is.
  * @param input Input string to encode.
  */
 export function encodeHTML(input: string): string {
@@ -183,6 +186,9 @@ export function encodeHTML(input: string): string {
  *
  * If a character has no equivalent entity, a numeric decimal reference
  * (eg. `&#252;`) will be used.
+ * C1 controls (U+0080–U+009F) are written as numeric references, and HTML
+ * decoding maps 27 of those references to Windows-1252 characters, so they do
+ * not round-trip; `escapeUTF8` leaves the controls as is.
  * @param input Input string to encode.
  */
 export function encodeNonAsciiHTML(input: string): string {
