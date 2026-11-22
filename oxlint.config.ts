@@ -138,17 +138,15 @@ export default defineConfig({
         ...off("unicorn/prefer-code-point"),
         // Code-unit regexes must match lone surrogates, including in the fixtures.
         ...off("require-unicode-regexp"),
-        // `null` and `undefined` are part of the trie and lookup representations.
-        ...off("unicorn/no-null", "unicorn/no-useless-undefined"),
+        // `null` is part of the trie and lookup representations.
+        ...off("unicorn/no-null"),
         // Modern syntax and the runtime's features are fine.
         ...off(
             "no-continue",
             "no-ternary",
             "no-nested-ternary",
             "unicorn/no-nested-ternary",
-            "no-await-in-loop",
             "promise/avoid-new",
-            "promise/prefer-await-to-then",
             "node/no-sync",
             "import/no-nodejs-modules",
         ),
@@ -168,9 +166,10 @@ export default defineConfig({
         ),
         // Keep branch-heavy decoder and generator logic inline.
         ...off("max-depth", "curly", "no-multi-assign"),
-        // Keep the existing import and export order and module structure.
+        // Oxfmt sorts imports, so a separate lint rule could conflict with it.
+        ...off("sort-imports"),
+        // Preserve the module structure, export order, and type import style.
         ...off(
-            "sort-imports",
             "import/consistent-type-specifier-style",
             "import/no-named-export",
             "import/prefer-default-export",
@@ -181,31 +180,21 @@ export default defineConfig({
         ...off("unicorn/number-literal-case"),
         // Keep existing substring calls in the scanners.
         ...off("unicorn/prefer-string-slice"),
-        // TypeScript has the types (and infers them for readonly values and assertions).
+        // TypeScript supplies the types and infers them for readonly parameters.
         ...off(
             "jsdoc/require-param-type",
             "jsdoc/require-returns-type",
-            "jsdoc/require-returns",
             "jsdoc/require-yields-type",
             "jsdoc/require-throws-type",
             "typescript/prefer-readonly-parameter-types",
-            "typescript/no-unsafe-type-assertion",
         ),
-        // Method signatures, mapped types, `{}` and type aliases are chosen for how they check and infer.
-        ...off(
-            "typescript/method-signature-style",
-            "typescript/consistent-indexed-object-style",
-            "typescript/consistent-type-definitions",
-            "typescript/ban-types",
-            "no-redeclare",
-        ),
+        // Method signatures are chosen for how they check and infer.
+        ...off("typescript/method-signature-style"),
         // Preserve existing constructor parameter properties and enum numbering.
         ...off(
             "typescript/parameter-properties",
             "typescript/prefer-enum-initializers",
         ),
-        // Functions converting values declare the types they convert.
-        ...off("unicorn/prefer-native-coercion-functions"),
         // Tests: tables of cases, assertions in helpers, and `toBe(true)` (stricter than `toBeTruthy()`).
         ...off(
             "vitest/prefer-expect-assertions",
@@ -252,13 +241,9 @@ export default defineConfig({
             },
         },
         {
-            // Declaration emit requires the explicit RegExp type.
-            files: ["src/escape.ts"],
-            rules: off("typescript/no-inferrable-types"),
-        },
-        {
+            // Generator scripts use console output and document their purpose and data formats.
             files: ["scripts/*.ts"],
-            rules: off("no-console"),
+            rules: off("no-console", "jsdoc/require-returns"),
         },
         {
             // The generator treats an empty alias as absent.
@@ -278,6 +263,7 @@ export default defineConfig({
                 "typescript/explicit-module-boundary-types",
                 "typescript/strict-void-return",
                 "import/no-namespace",
+                "jsdoc/require-returns",
                 "vitest/require-mock-type-parameters",
                 "vitest/padding-around-test-blocks",
                 "vitest/no-hooks",
@@ -289,6 +275,7 @@ export default defineConfig({
         },
         {
             // Vendored tokenizer cases are registered dynamically, with different CI and local missing-fixture handling.
+            // The fixture JSON is asserted to match the tokenizer test schema.
             files: ["src/html5lib.spec.ts"],
             rules: {
                 ...off(
@@ -301,6 +288,7 @@ export default defineConfig({
                     "node/no-process-env",
                     "no-console",
                     "prefer-named-capture-group",
+                    "typescript/no-unsafe-type-assertion",
                 ),
                 "typescript/strict-boolean-expressions": [
                     "error",
