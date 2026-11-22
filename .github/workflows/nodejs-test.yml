@@ -35,10 +35,10 @@ jobs:
             fail-fast: false
             matrix:
                 node:
-                    - '20'
-                    - '22'
-                    - '24'
-                    - 'lts/*'
+                    - "20"
+                    - "22"
+                    - "24"
+                    - "lts/*"
 
         steps:
             - uses: actions/checkout@v7.0.1
