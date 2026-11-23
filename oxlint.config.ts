@@ -234,13 +234,6 @@ export default defineConfig({
             rules: off("import/no-anonymous-default-export"),
         },
         {
-            // The legacy fallback has its own match length.
-            files: ["src/decode.ts"],
-            rules: {
-                "no-shadow": ["error", { allow: ["length"] }],
-            },
-        },
-        {
             // Generator scripts use console output and document their purpose and data formats.
             files: ["scripts/*.ts"],
             rules: off("no-console", "jsdoc/require-returns"),
@@ -274,22 +267,9 @@ export default defineConfig({
             ),
         },
         {
-            // Vendored tokenizer cases are registered dynamically, with different CI and local missing-fixture handling.
-            // The fixture JSON is asserted to match the tokenizer test schema.
+            // An omitted doubleEscaped flag means false, and an empty CI variable means unset.
             files: ["src/html5lib.spec.ts"],
             rules: {
-                ...off(
-                    "vitest/prefer-each",
-                    "vitest/no-conditional-tests",
-                    "vitest/valid-title",
-                    "vitest/expect-expect",
-                    "vitest/prefer-todo",
-                    "vitest/no-disabled-tests",
-                    "node/no-process-env",
-                    "no-console",
-                    "prefer-named-capture-group",
-                    "typescript/no-unsafe-type-assertion",
-                ),
                 "typescript/strict-boolean-expressions": [
                     "error",
                     { allowNullableBoolean: true, allowNullableString: true },
