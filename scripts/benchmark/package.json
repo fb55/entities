@@ -20,7 +20,7 @@
         "@types/ent": "^2.2.8",
         "@types/he": "^1.2.3",
         "@types/html-escaper": "^3.0.4",
-        "@types/lodash": "^4.17.27"
+        "@types/lodash": "^4.17.28"
     },
     "engines": {
         "node": ">=22"
