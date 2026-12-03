@@ -1,0 +1,40 @@
+src/decode.ts
+  s_0800dd85863a86::t_010cdc4aa795a1 346,349-352,354,657-659,1296
+src/html5lib.spec.ts
+  s_0800dd85863a86::t_558b720fbc85da 187
+  s_0800dd85863a86::t_49e8420aee95ff 232
+  s_0800dd85863a86::t_0a068b25e44ad6 192,200-203,205-212,233
+  s_0800dd85863a86::t_010cdc4aa795a1 56,162-163,167
+  s_0800dd85863a86::t_f51ce180b0b181 113-116,154-157,172-177,179,204
+  s_0800dd85863a86::t_ad1fb44d5fb189 137-141
+  s_0800dd85863a86::t_53d04384ebe3e4 150,164,193,221-227
+oxlint.config.ts
+  s_0800dd85863a86::t_010cdc4aa795a1 43,72-75
+  s_0800dd85863a86::t_0e50a406e2682b 130-132,154-155
+src/encode.ts
+  s_0800dd85863a86::t_010cdc4aa795a1 346
+src/escape.ts
+  s_0800dd85863a86::t_010cdc4aa795a1 105
+src/internal/decode-data-format.ts
+  s_0800dd85863a86::t_53d04384ebe3e4 202-203
+scripts/write-decode-map.ts
+  s_0800dd85863a86::t_49c2f081c197b7 276
+src/generated/decode-data-html.ts
+  s_0800dd85863a86::t_5da148f67584ca 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28310cf601c0ee4a3edbdcfab59190d2df222dd1",
+  "prompts": {},
+  "sessions": {
+    "s_0800dd85863a86": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20627-01f9-7a51-9d72-8eee241ff9e0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}
