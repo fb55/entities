@@ -1,0 +1,23 @@
+scripts/write-encode-map.ts
+  s_cace4cd5d16867::t_529cd30b325e5f 60,82
+src/decode.ts
+  s_cace4cd5d16867::t_54c4cd0156a3f2 346
+src/html5lib.spec.ts
+  s_cace4cd5d16867::t_b5ce6ecc857897 1-3,59,142,204,214,216,218,231,237,241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2b049d9028a7c9790059e8bde79e3806fa3a364d",
+  "prompts": {},
+  "sessions": {
+    "s_cace4cd5d16867": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b6b8990-a2ee-4707-8ce1-a78c1346731f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}
