@@ -1,0 +1,14 @@
+src/html5lib.spec.ts
+  h_c09f8bd1046292 192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "99d75c4c418172efa522b9e1663b29a5db46f089",
+  "prompts": {},
+  "humans": {
+    "h_c09f8bd1046292": {
+      "author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}
