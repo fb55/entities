@@ -1,0 +1,61 @@
+oxfmt.config.ts
+  s_cace4cd5d16867::t_d3cc47daa7c1c5 6
+oxlint.config.ts
+  s_e6b579178760c5::t_ddfc54af96b364 141-142,169-171,183,191-192,244,246,266,278,291
+scripts/benchmark/benchmark.ts
+  s_cace4cd5d16867::t_444efc78903577 15,25
+scripts/write-decode-map.ts
+  s_e6b579178760c5::t_daf991b0f4cf7f 23
+scripts/write-encode-map.ts
+  s_e6b579178760c5::t_612de0529f8441 2
+src/decode-codepoint.spec.ts
+  s_cace4cd5d16867::t_9ffc4568c2fdd4 2
+src/decode-codepoint.ts
+  s_cace4cd5d16867::t_2b6dc421424c91 14,16,32,52,67
+src/decode-stream.spec.ts
+  s_cace4cd5d16867::t_f6ab58b23f556a 2
+src/decode.spec.ts
+  s_e6b579178760c5::t_5ccf8804ce490c 2
+src/decode.ts
+  s_e6b579178760c5::t_85d16d49519df3 42,55,60,99,101,111,115,159,204,228,232-233,291,295,327,360-361,364,417-418,421,434,1150,1200,1203,1219,1221
+src/encode.spec.ts
+  s_cace4cd5d16867::t_d8240dd335675a 2
+src/encode.ts
+  s_cace4cd5d16867::t_be21613b47596b 177,193,200,203
+src/escape.spec.ts
+  s_cace4cd5d16867::t_16bfed31cabf71 2
+src/escape.ts
+  s_cace4cd5d16867::t_c21097b2206fe5 3,32,36,38,54,126,151,163,175
+src/html5lib.spec.ts
+  s_e6b579178760c5::t_9fe08352f49af9 2,4
+src/index.spec.ts
+  s_cace4cd5d16867::t_fadaf1226fd691 2
+src/index.ts
+  s_cace4cd5d16867::t_4006a4be79b985 74,110
+src/internal/decode-data-format.ts
+  s_cace4cd5d16867::t_c87a8d917dc954 41-42,49,66-67,70,77,80,87,90,131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f709c9db18f3feeab47abd8702b90046176afb0e",
+  "prompts": {},
+  "sessions": {
+    "s_cace4cd5d16867": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b6b8990-a2ee-4707-8ce1-a78c1346731f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    },
+    "s_e6b579178760c5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c8a-7601-7042-8993-7c7123943d0d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}

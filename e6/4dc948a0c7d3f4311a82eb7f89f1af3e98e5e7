@@ -1,0 +1,32 @@
+src/decode.ts
+  s_ed199f82bd8a64::t_95cb949f40602f 346
+src/html5lib.spec.ts
+  s_ed199f82bd8a64::t_b280d524495b09 59
+  s_e664a025616212::t_d8859d116b601c 1-3,203,213,215,217,230,236,240
+oxlint.config.ts
+  s_e664a025616212::t_68f0eb83b117d9 270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e64dc948a0c7d3f4311a82eb7f89f1af3e98e5e7",
+  "prompts": {},
+  "sessions": {
+    "s_e664a025616212": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe57b93-d646-4f9c-9837-67692e6a8f18",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    },
+    "s_ed199f82bd8a64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04dcc877-8dc6-449f-8442-9e5e7d3f3186",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}
