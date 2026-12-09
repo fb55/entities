@@ -11,6 +11,11 @@ oxlint.config.ts
   "git_ai_version": "1.7.5",
   "base_commit_sha": "e64dc948a0c7d3f4311a82eb7f89f1af3e98e5e7",
   "prompts": {},
+  "humans": {
+    "h_c09f8bd1046292": {
+      "author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  },
   "sessions": {
     "s_e664a025616212": {
       "agent_id": {
