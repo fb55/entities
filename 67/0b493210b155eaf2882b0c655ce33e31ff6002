@@ -1,0 +1,53 @@
+oxlint.config.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 141-142,169-171,183,191-192,244,246,266,278,291
+src/decode-stream.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+oxfmt.config.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 6
+src/index.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+src/index.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 74,110
+src/internal/decode-data-format.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 41-42,49,66-67,70,77,80,87,90,131
+src/html5lib.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2,4
+src/encode.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+src/decode.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 42,55,60,99,101,111,115,159,204,228,232-233,291,295,327,360-361,364,417-418,421,434,1150,1200,1203,1219,1221
+scripts/benchmark/benchmark.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 15,25
+scripts/write-decode-map.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 23
+src/decode-codepoint.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+scripts/write-encode-map.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+src/escape.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+src/decode-codepoint.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 14,16,32,52,67
+src/escape.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 3,33,37,39,55,127,152,164,176
+src/encode.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 178,194,201,204
+src/decode.spec.ts
+  s_a3d536ed0c4b2e::t_a36a6292c2601c 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "670b493210b155eaf2882b0c655ce33e31ff6002",
+  "prompts": {},
+  "sessions": {
+    "s_a3d536ed0c4b2e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ddb14254-09d9-4130-bf2b-3847e5b25d86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}
