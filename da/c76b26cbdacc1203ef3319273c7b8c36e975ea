@@ -1,0 +1,39 @@
+oxlint.config.ts
+  s_a3d536ed0c4b2e::t_2711a474c839e4 242-243
+scripts/write-decode-map.ts
+  s_a3d536ed0c4b2e::t_9ffa77870e6b03 131,203
+scripts/write-encode-map.ts
+  s_a3d536ed0c4b2e::t_dc4210f79ab099 70
+src/decode.spec.ts
+  s_a3d536ed0c4b2e::t_9f7de62f34b7eb 377
+src/decode.ts
+  s_a3d536ed0c4b2e::t_e6d4e83fe6abc7 346,349-352,354
+src/encode.ts
+  s_a3d536ed0c4b2e::t_19bbdbb55b6ca1 343
+src/escape.ts
+  s_a3d536ed0c4b2e::t_016f855a391653 106
+src/html5lib.spec.ts
+  s_a3d536ed0c4b2e::t_68508117c36f6b 56,113-116,137-141,150,154-157,162-164,167,172-177,179,187,192-194,201-213,222-228
+src/internal/decode-data-format.ts
+  s_a3d536ed0c4b2e::t_7240df63af7588 202-203
+tsconfig.build.json
+  s_a3d536ed0c4b2e::t_c253a3e50cbcdf 4
+tsconfig.json
+  s_a3d536ed0c4b2e::t_a4ff57f2bee119 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dac76b26cbdacc1203ef3319273c7b8c36e975ea",
+  "prompts": {},
+  "sessions": {
+    "s_a3d536ed0c4b2e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ddb14254-09d9-4130-bf2b-3847e5b25d86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Felix Boehm <188768+fb55@users.noreply.github.com>"
+    }
+  }
+}
