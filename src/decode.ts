@@ -893,6 +893,9 @@ abstract class EntityDecoderBase {
     write(input: string, offset: number): number {
         switch (this.state) {
             case STATE_ENTITY_START: {
+                if (offset >= input.length) {
+                    return -1;
+                }
                 if (input.charCodeAt(offset) === CHAR_NUM) {
                     this.state = STATE_NUMERIC_START;
                     this.consumed += 1;

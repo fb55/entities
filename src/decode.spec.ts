@@ -602,6 +602,66 @@ describe("HtmlEntityDecoder", () => {
         expect(callback).toHaveBeenCalledTimes(0);
     });
 
+    it.each([
+        ["HtmlEntityDecoder", entities.HtmlEntityDecoder],
+        ["XmlEntityDecoder", entities.XmlEntityDecoder],
+    ])(
+        "should decode numeric entities when the first write starts at the end of a chunk (%s)",
+        (_name, Decoder) => {
+            const emitted: [number, number][] = [];
+            const streamDecoder = new Decoder((cp, consumed) => {
+                emitted.push([cp, consumed]);
+            });
+
+            // Decimal entity split right after `&` (offset === input.length) and across an empty chunk.
+            streamDecoder.startEntity(entities.DecodingMode.Strict);
+            expect(streamDecoder.write("foo&", 4)).toBe(-1);
+            expect(streamDecoder.write("", 0)).toBe(-1);
+            expect(streamDecoder.write("#65;", 0)).toBe(5);
+            expect(emitted).toEqual([[65, 5]]);
+
+            // Hexadecimal entity split right after `&` and across `#`, `x`, digits.
+            emitted.length = 0;
+            streamDecoder.startEntity(entities.DecodingMode.Strict);
+            expect(streamDecoder.write("bar&", 4)).toBe(-1);
+            expect(streamDecoder.write("#", 0)).toBe(-1);
+            expect(streamDecoder.write("", 0)).toBe(-1);
+            expect(streamDecoder.write("x", 0)).toBe(-1);
+            expect(streamDecoder.write("41;", 0)).toBe(6);
+            expect(emitted).toEqual([[65, 6]]);
+
+            // Named entity and EOF after an empty first write still behave as expected.
+            emitted.length = 0;
+            streamDecoder.startEntity(entities.DecodingMode.Strict);
+            expect(streamDecoder.write("baz&", 4)).toBe(-1);
+            expect(streamDecoder.write("amp;", 0)).toBe(5);
+            expect(emitted).toEqual([[38, 5]]);
+
+            emitted.length = 0;
+            streamDecoder.startEntity(entities.DecodingMode.Legacy);
+            expect(streamDecoder.write("eof&", 4)).toBe(-1);
+            expect(streamDecoder.end()).toBe(0);
+            expect(emitted).toEqual([]);
+        },
+    );
+
+    it("should report absenceOfDigitsInNumericCharacterReference after an empty initial write", () => {
+        const absenceOfDigitsInNumericCharacterReference = vi.fn();
+        const streamDecoder = new entities.HtmlEntityDecoder(callback, {
+            absenceOfDigitsInNumericCharacterReference,
+            missingSemicolonAfterCharacterReference: vi.fn(),
+            validateNumericCharacterReference: vi.fn(),
+        });
+
+        streamDecoder.startEntity(entities.DecodingMode.Legacy);
+        expect(streamDecoder.write("foo&", 4)).toBe(-1);
+        expect(streamDecoder.write("#;", 0)).toBe(0);
+        expect(
+            absenceOfDigitsInNumericCharacterReference,
+        ).toHaveBeenCalledExactlyOnceWith(2);
+        expect(callback).not.toHaveBeenCalled();
+    });
+
     it("should not commit a legacy match in attribute mode when the name continues past it (#2208)", () => {
         decoder.startEntity(entities.DecodingMode.Attribute);
         expect(decoder.write("notin\0;", 0)).toBe(0);
