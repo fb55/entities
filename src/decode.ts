@@ -343,14 +343,15 @@ function findLongClassMatch(
             Math.min(31, input.length - start),
         );
         if (packed >= 0) {
-            // oxlint-disable-next-line no-shadow -- The fallback has its own match length.
-            const length = packed & 7;
+            const legacyLength = packed & 7;
             if (
                 mode !== DecodingMode.Attribute ||
-                start + length >= input.length ||
-                !isEntityInAttributeInvalidEnd(input.charCodeAt(start + length))
+                start + legacyLength >= input.length ||
+                !isEntityInAttributeInvalidEnd(
+                    input.charCodeAt(start + legacyLength),
+                )
             )
-                return ((packed >> 3) << 6) | length;
+                return ((packed >> 3) << 6) | legacyLength;
         }
     }
     return -1;

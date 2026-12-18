@@ -239,8 +239,8 @@ export default defineConfig({
             rules: off("no-console", "jsdoc/require-returns"),
         },
         {
-            // The generator treats an empty alias as absent.
-            files: ["scripts/write-encode-map.ts"],
+            // Generators and fixtures treat an empty string as absent.
+            files: ["scripts/write-encode-map.ts", "src/html5lib.spec.ts"],
             rules: {
                 "typescript/strict-boolean-expressions": [
                     "error",
@@ -265,16 +265,6 @@ export default defineConfig({
                 "vitest/prefer-called-times",
                 "vitest/no-conditional-expect",
             ),
-        },
-        {
-            // An omitted doubleEscaped flag means false, and an empty CI variable means unset.
-            files: ["src/html5lib.spec.ts"],
-            rules: {
-                "typescript/strict-boolean-expressions": [
-                    "error",
-                    { allowNullableBoolean: true, allowNullableString: true },
-                ],
-            },
         },
     ],
 });

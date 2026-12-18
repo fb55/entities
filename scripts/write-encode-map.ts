@@ -67,8 +67,7 @@ function getTrie(map: Record<string, string>): Map<number, TrieNode> {
 }
 
 function serializeTrie(trie: Map<number, TrieNode>): string {
-    // oxlint-disable-next-line unicorn/no-array-sort -- Sort a fresh array in place for ES2022.
-    const entries = [...trie].sort((a, b) => a[0] - b[0]);
+    const entries = [...trie].toSorted((a, b) => a[0] - b[0]);
     let out = "";
     let lastKey = -1;
     for (const [key, node] of entries) {
