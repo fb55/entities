@@ -1,0 +1,18 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "target": "es2022",
+        "noEmit": false,
+        "isolatedDeclarations": true,
+        "rootDir": "src",
+        "outDir": "dist",
+        "types": []
+    },
+    "include": ["src"],
+    "exclude": [
+        "**/*.spec.ts",
+        "**/__fixtures__/*",
+        "**/__tests__/*",
+        "**/__snapshots__/*"
+    ]
+}
