@@ -8,11 +8,7 @@ Only the latest major release receives security updates. Please make sure to upd
 
 **Please do NOT open a public GitHub issue for security vulnerabilities.**
 
-To report a security vulnerability, use the
-[Tidelift security contact](https://tidelift.com/security). Tidelift will
-coordinate the fix and disclosure.
-
-If Tidelift doesn't respond, you can also report vulnerabilities via
+To report a security vulnerability, use
 [GitHub's private vulnerability reporting](https://github.com/fb55/entities/security/advisories/new).
 
 ## Threat Model
