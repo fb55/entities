@@ -612,23 +612,6 @@ describe("HtmlEntityDecoder", () => {
         expect(callback).toHaveBeenCalledExactlyOnceWith(65, 5);
     });
 
-    it("should report absenceOfDigitsInNumericCharacterReference after an empty initial write", () => {
-        const absenceOfDigitsInNumericCharacterReference = vi.fn();
-        const streamDecoder = new entities.HtmlEntityDecoder(callback, {
-            absenceOfDigitsInNumericCharacterReference,
-            missingSemicolonAfterCharacterReference: vi.fn(),
-            validateNumericCharacterReference: vi.fn(),
-        });
-
-        streamDecoder.startEntity(entities.DecodingMode.Legacy);
-        expect(streamDecoder.write("foo&", 4)).toBe(-1);
-        expect(streamDecoder.write("#;", 0)).toBe(0);
-        expect(
-            absenceOfDigitsInNumericCharacterReference,
-        ).toHaveBeenCalledExactlyOnceWith(2);
-        expect(callback).not.toHaveBeenCalled();
-    });
-
     it("should not commit a legacy match in attribute mode when the name continues past it (#2208)", () => {
         decoder.startEntity(entities.DecodingMode.Attribute);
         expect(decoder.write("notin\0;", 0)).toBe(0);
@@ -713,6 +696,15 @@ describe("HtmlEntityDecoder", () => {
             callback = vi.fn<(cp: number, consumed: number) => void>();
             decoder = new entities.HtmlEntityDecoder(callback, errorHandlers);
             decoder.startEntity(entities.DecodingMode.Legacy);
+        });
+
+        it("should report missing digits after an empty initial write", () => {
+            expect(decoder.write("foo&", 4)).toBe(-1);
+            expect(decoder.write("#;", 0)).toBe(0);
+            expect(
+                errorHandlers.absenceOfDigitsInNumericCharacterReference,
+            ).toHaveBeenCalledExactlyOnceWith(2);
+            expect(callback).not.toHaveBeenCalled();
         });
 
         it.each([
