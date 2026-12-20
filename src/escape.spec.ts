@@ -24,6 +24,16 @@ describe("escape HTML", () => {
         expect(entities.escapeText('<a " text > & value \u{A0}!')).toBe(
             '&lt;a " text &gt; &amp; value &nbsp;!',
         ));
+
+    it("should escape long HTML text", () => {
+        const input = `<a " long value > & 'x' with spaces`;
+        expect(entities.escapeText(input)).toBe(
+            `&lt;a " long value &gt; &amp; 'x' with spaces`,
+        );
+        expect(entities.escapeText(`${input}\u{A0}`)).toBe(
+            `&lt;a " long value &gt; &amp; 'x' with spaces&nbsp;`,
+        );
+    });
 });
 
 describe("encodeXML scan", () => {
