@@ -606,6 +606,12 @@ describe("HtmlEntityDecoder", () => {
         expect(callback).toHaveBeenCalledTimes(0);
     });
 
+    it("should decode a numeric entity when the first write starts at the end of a chunk", () => {
+        expect(decoder.write("foo&", 4)).toBe(-1);
+        expect(decoder.write("#65;", 0)).toBe(5);
+        expect(callback).toHaveBeenCalledExactlyOnceWith(65, 5);
+    });
+
     it("should not commit a legacy match in attribute mode when the name continues past it (#2208)", () => {
         decoder.startEntity(entities.DecodingMode.Attribute);
         expect(decoder.write("notin\0;", 0)).toBe(0);
@@ -690,6 +696,15 @@ describe("HtmlEntityDecoder", () => {
             callback = vi.fn<(cp: number, consumed: number) => void>();
             decoder = new entities.HtmlEntityDecoder(callback, errorHandlers);
             decoder.startEntity(entities.DecodingMode.Legacy);
+        });
+
+        it("should report missing digits after an empty initial write", () => {
+            expect(decoder.write("foo&", 4)).toBe(-1);
+            expect(decoder.write("#;", 0)).toBe(0);
+            expect(
+                errorHandlers.absenceOfDigitsInNumericCharacterReference,
+            ).toHaveBeenCalledExactlyOnceWith(2);
+            expect(callback).not.toHaveBeenCalled();
         });
 
         it.each([
