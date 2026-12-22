@@ -12,7 +12,7 @@ const c1: number[] = [
 
 /**
  * Check whether a numeric entity needs the Unicode replacement character.
- * @param codePoint Unicode code point to check.
+ * @param codePoint - Unicode code point to check.
  * @returns Whether the value is NUL, a UTF-16 surrogate, or above U+10FFFF.
  */
 function isInvalidCodePoint(codePoint: number): boolean {
@@ -28,7 +28,7 @@ function isInvalidCodePoint(codePoint: number): boolean {
  * outside the valid Unicode range. Code points in the C1 controls range
  * (128-159) are remapped to their Windows-1252 equivalents, following the
  * HTML spec. All other code points are returned unchanged.
- * @param codePoint Unicode code point to convert.
+ * @param codePoint - Unicode code point to convert.
  * @returns The code point to emit for an HTML numeric reference.
  */
 export function replaceCodePoint(codePoint: number): number {
@@ -48,7 +48,7 @@ export function replaceCodePoint(codePoint: number): number {
  * Invalid values still become U+FFFD; the HTML Windows-1252 C1 remap is not
  * applied.
  * @see https://www.w3.org/TR/xml/#NT-CharRef
- * @param codePoint Unicode code point to convert.
+ * @param codePoint - Unicode code point to convert.
  * @returns U+FFFD for invalid values, or the original code point otherwise.
  */
 export function replaceCodePointXML(codePoint: number): number {
@@ -63,7 +63,7 @@ export function replaceCodePointXML(codePoint: number): number {
  * `replaceCodePoint` unchanged (no NUL, C1 remap, surrogate, or out-of-range
  * handling) and fit a single charCode. 0xd760 = 0xD800 (the first surrogate)
  * - 0xA0.
- * @param codePoint Unicode code point to convert.
+ * @param codePoint - Unicode code point to convert.
  * @returns The HTML replacement as one or two UTF-16 code units.
  */
 export function codePointToString(codePoint: number): string {

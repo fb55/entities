@@ -67,9 +67,9 @@ const FREQUENT_NAMES = [
  * Find a cuckoo placement for the given keys in `buckets` two-slot buckets
  * via augmenting paths. Returns the chosen bucket index per key, or null if
  * no placement exists at this size.
- * @param keys Exact keys in name order (duplicates allowed).
- * @param buckets Number of two-slot buckets.
- * @param insertionOrder Order in which to insert the keys.
+ * @param keys - Exact keys in name order (duplicates allowed).
+ * @param buckets - Number of two-slot buckets.
+ * @param insertionOrder - Order in which to insert the keys.
  */
 function findPlacement(
     keys: number[],
@@ -114,8 +114,8 @@ function findPlacement(
 
 /**
  * Serialize one decode dataset.
- * @param entities Name → replacement value map (semicolon-less keys).
- * @param legacySet Names that also match without a trailing semicolon.
+ * @param entities - Name → replacement value map (semicolon-less keys).
+ * @param legacySet - Names that also match without a trailing semicolon.
  */
 function buildDecodeData(
     entities: Record<string, string>,
@@ -250,9 +250,9 @@ function buildDecodeData(
 
 /**
  * Write one generated module.
- * @param fileName Output file name under src/generated.
- * @param exportName Exported constant name.
- * @param data Serialized dataset.
+ * @param fileName - Output file name under src/generated.
+ * @param exportName - Exported constant name.
+ * @param data - Serialized dataset.
  */
 function writeDataModule(
     fileName: string,

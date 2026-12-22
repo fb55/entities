@@ -12,9 +12,9 @@ import {
 
 /**
  * Decode `&name;` through a streaming decoder in `chunkSize`-char writes.
- * @param Decoder The decoder class to use.
- * @param input Full entity text, starting at the `&`.
- * @param chunkSize Characters per write call.
+ * @param Decoder - The decoder class to use.
+ * @param input - Full entity text, starting at the `&`.
+ * @param chunkSize - Characters per write call.
  */
 function streamEntity(
     Decoder: typeof HtmlEntityDecoder | typeof XmlEntityDecoder,
@@ -41,6 +41,7 @@ describe("Streaming entity decoders", () => {
             const callback = vi.fn();
             const decoder = new HtmlEntityDecoder(callback);
             decoder.startEntity(mode);
+
             expect(decoder.write("CounterClockwiseContourIntegral", 0)).toBe(
                 -1,
             );
@@ -48,6 +49,7 @@ describe("Streaming entity decoders", () => {
             expect(callback).not.toHaveBeenCalled();
 
             decoder.startEntity(mode);
+
             expect(
                 decoder.write(
                     `CounterClockwiseContourIntegral${"x".repeat(4096)}`,
@@ -67,12 +69,14 @@ describe("Streaming entity decoders", () => {
             validateNumericCharacterReference: vi.fn(),
         });
         decoder.startEntity(DecodingMode.Legacy);
+
         expect(decoder.write("amp", 0)).toBe(-1);
         expect(decoder.write("x".repeat(4096), 0)).toBe(4);
         expect(callback).toHaveBeenCalledExactlyOnceWith(38, 4);
         expect(missingSemicolonAfterCharacterReference).toHaveBeenCalledOnce();
 
         decoder.startEntity(DecodingMode.Attribute);
+
         expect(decoder.write("amp", 0)).toBe(-1);
         expect(decoder.write("x".repeat(4096), 0)).toBe(0);
         expect(callback).toHaveBeenCalledOnce();
@@ -84,11 +88,13 @@ describe("Streaming entity decoders", () => {
             const callback = vi.fn();
             const decoder = new XmlEntityDecoder(callback);
             decoder.startEntity(DecodingMode.Strict);
+
             expect(decoder.write("quot", 0)).toBe(-1);
             expect(decoder.write("x".repeat(length), 0)).toBe(0);
             expect(callback).not.toHaveBeenCalled();
 
             decoder.startEntity(DecodingMode.Strict);
+
             expect(decoder.write("quot", 0)).toBe(-1);
             expect(decoder.write(";", 0)).toBe(6);
             expect(callback).toHaveBeenCalledExactlyOnceWith(34, 6);
@@ -258,6 +264,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Legacy);
+
             expect(decoder.write(`${entity} x`, 1)).toBe(entity.length);
             expect(callback).toHaveBeenCalledWith(codepoint, entity.length);
         });
@@ -267,6 +274,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Legacy);
+
             expect(decoder.write(entity, 1)).toBe(-1);
             expect(decoder.end()).toBe(entity.length);
             expect(callback).toHaveBeenCalledWith(codepoint, entity.length);
@@ -280,6 +288,7 @@ describe("Streaming entity decoders", () => {
             for (let index = 1; index < entity.length; index++) {
                 expect(decoder.write(entity[index], 0)).toBe(-1);
             }
+
             expect(decoder.write(" ", 0)).toBe(entity.length);
             expect(callback).toHaveBeenCalledWith(codepoint, entity.length);
         });
@@ -289,6 +298,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Legacy);
+
             expect(decoder.write(`${entity};`, 1)).toBe(entity.length + 1);
             expect(callback).toHaveBeenCalledWith(codepoint, entity.length + 1);
         });
@@ -298,6 +308,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Attribute);
+
             expect(decoder.write(`${entity}=`, 1)).toBe(0);
             expect(callback).not.toHaveBeenCalled();
         });
@@ -318,6 +329,7 @@ describe("Streaming entity decoders", () => {
                     for (let split = 1; split <= name.length; split++) {
                         output = "";
                         decoder.startEntity(DecodingMode.Strict);
+
                         expect(
                             decoder.write(`pad${name.slice(0, split)}`, 3),
                         ).toBe(-1);
@@ -328,6 +340,7 @@ describe("Streaming entity decoders", () => {
                     }
                     output = "";
                     decoder.startEntity(DecodingMode.Strict);
+
                     expect(decoder.write("#65;", 0)).toBe(5);
                     expect(output).toBe("A");
                 }
@@ -349,6 +362,7 @@ describe("Streaming entity decoders", () => {
                         input,
                         chunkSize,
                     );
+
                     expect(result.output).toBe(decodeHTML(input));
                     expect(result.consumed).toBe(input.length);
                 }
@@ -365,6 +379,7 @@ describe("Streaming entity decoders", () => {
                         input,
                         chunkSize,
                     );
+
                     expect(result.output).toBe(decodeXML(input));
                     expect(result.consumed).toBe(input.length);
                 }
@@ -382,6 +397,7 @@ describe("Streaming entity decoders", () => {
         };
         const decoder = new HtmlEntityDecoder(callback, errors);
         decoder.startEntity(DecodingMode.Legacy);
+
         expect(decoder.write("ampampampampampampamp", 0)).toBe(4);
         expect(callback).toHaveBeenCalledWith(38, 4);
         expect(
@@ -401,6 +417,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Legacy);
+
             expect(decoder.write("no", 0)).toBe(-1);
             expect(decoder.write("t", 0)).toBe(-1);
             expect(decoder.end()).toBe(4);
@@ -412,6 +429,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Legacy);
+
             expect(decoder.write("Aac", 0)).toBe(-1);
             expect(decoder.write("ute", 0)).toBe(-1);
             expect(decoder.end()).toBe(7);
@@ -423,6 +441,7 @@ describe("Streaming entity decoders", () => {
             const decoder = new HtmlEntityDecoder(callback);
 
             decoder.startEntity(DecodingMode.Strict);
+
             expect(decoder.write("amp", 0)).toBe(-1);
             expect(decoder.end()).toBe(0);
             expect(callback).not.toHaveBeenCalled();
@@ -432,22 +451,26 @@ describe("Streaming entity decoders", () => {
             const callback = vi.fn();
             const rejecting = new HtmlEntityDecoder(callback);
             rejecting.startEntity(DecodingMode.Attribute);
+
             expect(rejecting.write("Aacute", 0)).toBe(-1);
             expect(rejecting.write("=", 0)).toBe(0);
             expect(callback).not.toHaveBeenCalled();
 
             const accepting = new HtmlEntityDecoder(callback);
             accepting.startEntity(DecodingMode.Attribute);
+
             expect(accepting.write("Aacute", 0)).toBe(-1);
             expect(accepting.write(" ", 0)).toBe(7);
             expect(callback).toHaveBeenCalledWith(0xc1, 7);
         });
     });
+
     it("should not remap C1 numeric references when using the XML decoder", () => {
         const callback = vi.fn();
         const decoder = new XmlEntityDecoder(callback);
 
         decoder.startEntity(DecodingMode.Strict);
+
         expect(decoder.write("#x80;", 0)).toBe(6);
         expect(callback).toHaveBeenCalledWith(0x80, 6);
     });
@@ -457,6 +480,7 @@ describe("Streaming entity decoders", () => {
         const decoder = new HtmlEntityDecoder(callback);
 
         decoder.startEntity(DecodingMode.Strict);
+
         expect(decoder.write("#x80;", 0)).toBe(6);
         expect(callback).toHaveBeenCalledWith(0x20_ac, 6);
     });

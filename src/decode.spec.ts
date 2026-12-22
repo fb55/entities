@@ -8,7 +8,7 @@ import * as entities from "./decode.js";
 /**
  * Build a decode implementation backed by the streaming decoders, feeding entity
  * bodies in chunks of the given size (Infinity = all at once, 1 = char-by-char).
- * @param chunkSize Number of characters per write call.
+ * @param chunkSize - Number of characters per write call.
  */
 function makeStreamingImpl(chunkSize: number) {
     function decode(
@@ -130,6 +130,7 @@ describe.each(implementations)(
             "should XML decode $input",
             ({ input, output }) => expect(decodeXML(input)).toBe(output),
         );
+
         it.each(sharedTestcases)(
             "should HTML decode $input",
             ({ input, output }) => expect(decodeHTML(input)).toBe(output),
@@ -206,6 +207,7 @@ describe.each(implementations)(
                     "should decode a %i-digit body with semicolon",
                     (count) => {
                         const input = `&#${prefix}${"1".repeat(count)};X`;
+
                         expect(decodeHTML(input)).toBe("�X");
                         expect(decodeHTMLStrict(input)).toBe("�X");
                         expect(decodeHTMLAttribute(input)).toBe("�X");
@@ -217,6 +219,7 @@ describe.each(implementations)(
                     "should decode a %i-digit body without semicolon",
                     (count) => {
                         const input = `&#${prefix}${"1".repeat(count)}X`;
+
                         expect(decodeHTML(input)).toBe("�X");
                         expect(decodeHTMLAttribute(input)).toBe("�X");
                         // Strict modes require the semicolon.
@@ -229,6 +232,7 @@ describe.each(implementations)(
                     "should decode a %i-digit body at the end of input",
                     (count) => {
                         const input = `&#${prefix}${"1".repeat(count)}`;
+
                         expect(decodeHTML(input)).toBe("�");
                         expect(decodeHTMLStrict(input)).toBe(input);
                     },
@@ -245,16 +249,19 @@ describe.each(implementations)(
                     ]) {
                         const entity = `&#${prefix}${"0".repeat(length - prefix.length - digits.length - 3)}${digits};`;
                         const input = `before${entity}&#66;&amp;after`;
+
                         expect(decodeHTML(input)).toBe("beforeAB&after");
                         expect(decodeHTMLStrict(input)).toBe("beforeAB&after");
                         expect(decodeHTMLAttribute(input)).toBe(
                             "beforeAB&after",
                         );
                         expect(decodeXML(input)).toBe("beforeAB&after");
+
                         const unterminated = entity.slice(0, -1);
                         for (const suffix of ["", "X", "&amp;"]) {
                             const incompleteInput = unterminated + suffix;
                             const tail = suffix === "&amp;" ? "&" : suffix;
+
                             expect(decodeHTML(incompleteInput)).toBe(
                                 `A${tail}`,
                             );
@@ -382,6 +389,7 @@ describe.each(implementations)(
                     const [matchedName, matchedValue] = legacyNames.find(
                         ([name]) => prefix.startsWith(name),
                     ) ?? ["", ""];
+
                     expect(decodeHTML(input)).toBe(
                         matchedName
                             ? `head${matchedValue}${prefix.slice(matchedName.length)}`
@@ -412,6 +420,7 @@ describe.each(implementations)(
                         const input = `&${name.slice(0, index)}${String.fromCharCode(
                             name.charCodeAt(index) + 0x1_00,
                         )}${name.slice(index + 1)};`;
+
                         expect(decodeHTMLStrict(input)).toBe(input);
                     }
                 }
@@ -474,6 +483,7 @@ describe.each(implementations)(
                 ];
                 for (const [codePoint, replacement] of cases) {
                     const expected = String.fromCodePoint(replacement);
+
                     expect(decodeXML(`&#${codePoint};`)).toBe(expected);
                     expect(decodeXML(`&#x${codePoint.toString(16)};`)).toBe(
                         expected,
@@ -575,6 +585,7 @@ describe("HtmlEntityDecoder", () => {
         for (const c of "amp") {
             expect(decoder.write(c, 0)).toBe(-1);
         }
+
         expect(decoder.write(";", 0)).toBe(5);
 
         expect(callback).toHaveBeenCalledTimes(1);
@@ -585,6 +596,7 @@ describe("HtmlEntityDecoder", () => {
         for (const c of "#x3a") {
             expect(decoder.write(c, 0)).toBe(-1);
         }
+
         expect(decoder.write(";", 0)).toBe(6);
 
         expect(callback).toHaveBeenCalledTimes(1);
@@ -614,6 +626,7 @@ describe("HtmlEntityDecoder", () => {
 
     it("should not commit a legacy match in attribute mode when the name continues past it (#2208)", () => {
         decoder.startEntity(entities.DecodingMode.Attribute);
+
         expect(decoder.write("notin\0;", 0)).toBe(0);
         expect(decoder.end()).toBe(0);
         expect(callback).not.toHaveBeenCalled();
@@ -623,8 +636,10 @@ describe("HtmlEntityDecoder", () => {
         decoder.startEntity(entities.DecodingMode.Attribute);
         for (const chunk of ["no", "ti", "n\0", ";"]) {
             const written = decoder.write(chunk, 0);
+
             expect(written).toBeLessThanOrEqual(0);
         }
+
         expect(decoder.end()).toBe(0);
         expect(callback).not.toHaveBeenCalled();
     });
@@ -636,6 +651,7 @@ describe("HtmlEntityDecoder", () => {
             "should report full consumed for %i decimal digits",
             (count) => {
                 decoder.startEntity(entities.DecodingMode.Strict);
+
                 expect(decoder.write(`&#${"1".repeat(count)};`, 1)).toBe(
                     count + 3,
                 );
@@ -650,6 +666,7 @@ describe("HtmlEntityDecoder", () => {
             "should report full consumed for %i hex digits",
             (count) => {
                 decoder.startEntity(entities.DecodingMode.Strict);
+
                 expect(decoder.write(`&#x${"1".repeat(count)};`, 1)).toBe(
                     count + 4,
                 );
@@ -676,8 +693,11 @@ describe("HtmlEntityDecoder", () => {
             const d = new entities.HtmlEntityDecoder(onCodePoint);
             d.startEntity(entities.DecodingMode.Strict);
             const written = d.write(input, 0);
+
             expect(written).toBeLessThanOrEqual(0);
+
             if (written === -1) expect(d.end()).toBe(0);
+
             expect(onCodePoint).not.toHaveBeenCalled();
         });
     });
@@ -745,6 +765,7 @@ describe("HtmlEntityDecoder", () => {
                         if (consumed < 0) consumed = decoder.end();
                         const expectedConsumed =
                             body.length + 1 + Number(terminator === ";");
+
                         expect(consumed).toBe(expectedConsumed);
                         expect(callback).toHaveBeenCalledExactlyOnceWith(
                             0xff_fd,
@@ -767,6 +788,7 @@ describe("HtmlEntityDecoder", () => {
             ).toHaveBeenCalledTimes(0);
 
             decoder.startEntity(entities.DecodingMode.Legacy);
+
             expect(decoder.write("&amp", 1)).toBe(-1);
             expect(decoder.end()).toBe(4);
 

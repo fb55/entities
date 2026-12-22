@@ -59,6 +59,7 @@ describe("Documents", () => {
                     for (const l of levels) {
                         const encoded = entities.encode(value, l);
                         const decoded = entities.decode(encoded, l);
+
                         expect(decoded).toBe(value);
                     }
                 }
@@ -76,6 +77,7 @@ describe("Documents", () => {
 
     describe("Legacy", () => {
         const legacyMap: Record<string, string> = legacy;
+
         it("should decode", () => {
             for (const [entity, value] of Object.entries(legacyMap)) {
                 expect(entities.decodeHTML(`&${entity}`)).toBe(value);
@@ -130,6 +132,7 @@ describe("Escape", () => {
     it("should always decode ASCII chars", () => {
         for (let index = 0; index < 0x7f; index++) {
             const c = String.fromCharCode(index);
+
             expect(entities.decodeXML(entities.escape(c))).toBe(c);
         }
     });
