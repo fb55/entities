@@ -505,12 +505,10 @@ function decodeHtmlText(input: string, mode: DecodingMode): string {
             if (end > inputLength) break;
             const isTerminated =
                 end < inputLength && input.charCodeAt(end) === CHAR_SEMI;
-            if (
-                !(
-                    isTerminated ||
-                    (isLegacyAllowed && ((bits >>> (length + 14)) & 1) !== 0)
-                )
-            )
+            if (!(
+                isTerminated ||
+                (isLegacyAllowed && ((bits >>> (length + 14)) & 1) !== 0)
+            ))
                 continue;
             // Share the lookup call site, including after legacy-only inputs.
             const slot = findSlotHtml(input, start, length);
