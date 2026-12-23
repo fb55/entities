@@ -9,7 +9,7 @@
     "dependencies": {
         "ent": "^2.2.2",
         "he": "^2.0.0",
-        "html-entities": "^2.6.0",
+        "html-entities": "^2.6.1",
         "html-escaper": "^3.0.3",
         "lodash": "^4.18.1",
         "parse-entities": "^4.0.2",
