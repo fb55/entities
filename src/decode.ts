@@ -38,7 +38,7 @@ const TO_LOWER_BIT = 0b10_0000;
 /**
  * Unsigned subtraction trick: (code - lo) >>> 0 wraps negatives to large
  * values, so a single `<=` covers the entire [lo..hi] range check.
- * @param code Code point to check.
+ * @param code - Code point to check.
  * @returns Whether the code point is an ASCII decimal digit.
  */
 function isNumber(code: number): boolean {
@@ -56,7 +56,7 @@ function isAlphaNumeric(code: number): boolean {
  *
  * Attribute values that aren't terminated properly aren't parsed, and shouldn't lead to a parser error.
  * See the example in https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
- * @param code Code point to check.
+ * @param code - Code point to check.
  * @returns Whether an ASCII letter, digit, or equals sign prevents the match.
  */
 function isEntityInAttributeInvalidEnd(code: number): boolean {
@@ -97,7 +97,7 @@ const htmlValues = /* #__PURE__ */ ((): string => htmlDecode.values)();
 
 /**
  * Read the replacement text from the shared HTML value string.
- * @param packed Replacement offset, legacy flag, and length from `htmlSlotValue`.
+ * @param packed - Replacement offset, legacy flag, and length from `htmlSlotValue`.
  * @returns The one or two UTF-16 code units stored at the entry's offset.
  */
 function emitHtmlValue(packed: number): string {
@@ -109,9 +109,9 @@ function emitHtmlValue(packed: number): string {
 
 /**
  * Probe for a name using its exact key and middle characters.
- * @param text Input text.
- * @param start Start of the span in `text`.
- * @param length Length of the span.
+ * @param text - Input text.
+ * @param start - Start of the span in `text`.
+ * @param length - Length of the span.
  * @returns The slot whose name matches the entire span, or -1 if there is no match.
  */
 function findSlotHtml(text: string, start: number, length: number): number {
@@ -152,10 +152,10 @@ function findSlotHtml(text: string, start: number, length: number): number {
  * Compare the middle characters (positions 2..length-3) of the candidate at
  * `slot` against the input. The key already proves the outer characters and
  * the length. Names of length at most four are accepted by the caller.
- * @param slot Slot of the candidate.
- * @param text Input text.
- * @param start Start of the span in `text`.
- * @param length Length of the span.
+ * @param slot - Slot of the candidate.
+ * @param text - Input text.
+ * @param start - Start of the span in `text`.
+ * @param length - Length of the span.
  * @returns Whether the slot's packed middle characters match the input span.
  */
 function isMidMatchHtml(
@@ -200,7 +200,7 @@ let longNumericConsumed = 0;
 /**
  * Recover the consumed count before the next numeric parse can overwrite
  * `longNumericConsumed`. This avoids allocating a tuple for each reference.
- * @param packed Packed result of `parseNumericEntity`.
+ * @param packed - Packed result of `parseNumericEntity`.
  * @returns The full number of characters consumed, including the leading ampersand.
  */
 function unpackConsumed(packed: number): number {
@@ -226,9 +226,9 @@ const numericDigits: Uint8Array = /* #__PURE__ */ ((): Uint8Array => {
 /**
  * Parse a numeric entity starting right after the `#`. In legacy mode the
  * terminating semicolon is optional.
- * @param input Input string.
- * @param offset Index right after the `#`.
- * @param isStrict Whether a terminating semicolon is required.
+ * @param input - Input string.
+ * @param offset - Index right after the `#`.
+ * @param isStrict - Whether a terminating semicolon is required.
  * @returns The code point packed with the consumed length or an overflow
  *   marker, or 0 on a miss. Use `unpackConsumed` for the full length.
  */
@@ -289,9 +289,9 @@ function parseNumericEntity(
 /**
  * Find the longest legacy (semicolon-less) match for the name starting at
  * `start`, using the per-class legacy length bits after the exact probes fail.
- * @param input Input text.
- * @param start Start of the name.
- * @param maxLength Number of available run characters.
+ * @param input - Input text.
+ * @param start - Start of the name.
+ * @param maxLength - Number of available run characters.
  * @returns The match as `(slot << 3) | matchLength`, or -1 on a miss.
  */
 function findLegacySlot(
@@ -321,9 +321,9 @@ function findLegacySlot(
 /**
  * Match a class containing long names without probing all its shorter lengths.
  * The 32-character window bounds the scan even for invalid or unterminated runs.
- * @param input Input containing the candidate name.
- * @param start Start of the name.
- * @param mode Decoding mode, including the rules for legacy matches.
+ * @param input - Input containing the candidate name.
+ * @param start - Start of the name.
+ * @param mode - Decoding mode, including the rules for legacy matches.
  * @returns The match as `(slot << 6) | consumed`, where `consumed` excludes the ampersand, or -1 on a miss.
  */
 function findLongClassMatch(
@@ -361,8 +361,8 @@ function findLongClassMatch(
  * Match one of XML's five predefined entities (name plus the terminating
  * semicolon) at `start`. All five patterns are decided within five characters
  * of `start`, so the entity set ships no decode data.
- * @param input Input text.
- * @param start Index of the name's first character (right after the `&`).
+ * @param input - Input text.
+ * @param start - Index of the name's first character (right after the `&`).
  * @returns The match as `(consumedLength << 7) | codePoint`, with the semicolon counted in `consumedLength`, or -1 on a miss.
  */
 function matchXmlEntity(input: string, start: number): number {
@@ -418,8 +418,8 @@ function matchXmlEntity(input: string, start: number): number {
 /**
  * Locate the next candidate after emitting a replacement. Adjacent entities
  * such as `&amp;&lt;` skip the `indexOf` call.
- * @param input Input text.
- * @param last Index just past the entity that was emitted.
+ * @param input - Input text.
+ * @param last - Index just past the entity that was emitted.
  * @returns The index of the next ampersand at or after `last`, or -1 if none remains.
  */
 function nextOffset(input: string, last: number): number {
@@ -431,8 +431,8 @@ function nextOffset(input: string, last: number): number {
 
 /**
  * Synchronous HTML decoder, shared by all three decoding modes.
- * @param input String to decode.
- * @param mode Decoding mode for named entities.
+ * @param input - String to decode.
+ * @param mode - Decoding mode for named entities.
  * @returns The input with recognized HTML references replaced, preserving unrecognized text.
  */
 function decodeHtmlText(input: string, mode: DecodingMode): string {
@@ -543,8 +543,8 @@ function decodeHtmlText(input: string, mode: DecodingMode): string {
 
 /**
  * Decodes an HTML string.
- * @param htmlString The string to decode.
- * @param mode The decoding mode.
+ * @param htmlString - The string to decode.
+ * @param mode - The decoding mode.
  * @returns The decoded string.
  */
 export function decodeHTML(
@@ -556,7 +556,7 @@ export function decodeHTML(
 
 /**
  * Decodes an HTML string in an attribute.
- * @param htmlAttribute The string to decode.
+ * @param htmlAttribute - The string to decode.
  * @returns The decoded string.
  */
 export function decodeHTMLAttribute(htmlAttribute: string): string {
@@ -566,7 +566,7 @@ export function decodeHTMLAttribute(htmlAttribute: string): string {
 /**
  * Decodes an HTML string, requiring all entities to be terminated by a
  * semicolon.
- * @param htmlString The string to decode.
+ * @param htmlString - The string to decode.
  * @returns The decoded string.
  */
 export function decodeHTMLStrict(htmlString: string): string {
@@ -576,7 +576,7 @@ export function decodeHTMLStrict(htmlString: string): string {
 /**
  * Decodes an XML string, requiring all entities to be terminated by a
  * semicolon.
- * @param xmlString The string to decode.
+ * @param xmlString - The string to decode.
  * @returns The decoded string.
  */
 export function decodeXML(xmlString: string): string {
@@ -730,8 +730,8 @@ abstract class EntityDecoderBase {
          *
          * For multi-byte named entities, this will be called multiple times,
          * with the second codepoint, and the same `consumed` value.
-         * @param codepoint The decoded codepoint.
-         * @param consumed The number of bytes consumed by the decoder.
+         * @param codepoint - The decoded codepoint.
+         * @param consumed - The number of bytes consumed by the decoder.
          */
         protected readonly emitCodePoint: (
             cp: number,
@@ -745,8 +745,8 @@ abstract class EntityDecoderBase {
      * Switches between the numeric decimal and hexadecimal states.
      *
      * Equivalent to the `Numeric character reference state` in the HTML spec.
-     * @param input The string containing the entity (or a continuation of the entity).
-     * @param offset The current offset.
+     * @param input - The string containing the entity (or a continuation of the entity).
+     * @param offset - The current offset.
      * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
      */
     private stateNumericStart(input: string, offset: number): number {
@@ -768,8 +768,8 @@ abstract class EntityDecoderBase {
      * Parses a hexadecimal numeric entity.
      *
      * Equivalent to the `Hexadecimal character reference state` in the HTML spec.
-     * @param input The string containing the entity (or a continuation of the entity).
-     * @param offset The current offset.
+     * @param input - The string containing the entity (or a continuation of the entity).
+     * @param offset - The current offset.
      * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
      */
     private stateNumericHex(input: string, offset: number): number {
@@ -799,8 +799,8 @@ abstract class EntityDecoderBase {
      * Parses a decimal numeric entity.
      *
      * Equivalent to the `Decimal character reference state` in the HTML spec.
-     * @param input The string containing the entity (or a continuation of the entity).
-     * @param offset The current offset.
+     * @param input - The string containing the entity (or a continuation of the entity).
+     * @param offset - The current offset.
      * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
      */
     private stateNumericDecimal(input: string, offset: number): number {
@@ -829,9 +829,9 @@ abstract class EntityDecoderBase {
      *
      * Implements the logic from the `Hexadecimal character reference start
      * state` and `Numeric character reference end state` in the HTML spec.
-     * @param lastCp The last code point of the entity. Used to see if the
+     * @param lastCp - The last code point of the entity. Used to see if the
      *               entity was terminated with a semicolon.
-     * @param expectedLength The minimum number of characters that should be
+     * @param expectedLength - The minimum number of characters that should be
      *                       consumed. Used to validate that at least one digit
      *                       was consumed.
      * @returns The number of characters that were consumed.
@@ -869,7 +869,7 @@ abstract class EntityDecoderBase {
 
     /**
      * Resets the instance to make it reusable.
-     * @param decodeMode Entity decoding mode to use.
+     * @param decodeMode - Entity decoding mode to use.
      */
     startEntity(decodeMode: DecodingMode): void {
         this.decodeMode = decodeMode;
@@ -881,8 +881,8 @@ abstract class EntityDecoderBase {
     /**
      * Write an entity to the decoder. This can be called multiple times with partial entities.
      * If the entity is incomplete, the decoder will return -1.
-     * @param input The string containing the entity (or a continuation of the entity).
-     * @param offset The offset at which the entity begins. Should be 0 if this is not the first call.
+     * @param input - The string containing the entity (or a continuation of the entity).
+     * @param offset - The offset at which the entity begins. Should be 0 if this is not the first call.
      * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
      */
     write(input: string, offset: number): number {
@@ -921,8 +921,8 @@ abstract class EntityDecoderBase {
 
     /**
      * Decode a named entity.
-     * @param input The string containing the entity (or a continuation of the entity).
-     * @param offset The current offset.
+     * @param input - The string containing the entity (or a continuation of the entity).
+     * @param offset - The current offset.
      * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
      */
     protected abstract stateNamedEntity(input: string, offset: number): number;
@@ -988,7 +988,7 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
      * Emit the replacement for a matched slot. Values are at most two
      * UTF-16 code units; like previous versions, each unit is emitted as
      * its own callback (surrogate halves included).
-     * @param slot The matched slot.
+     * @param slot - The matched slot.
      */
     private emitSlot(slot: number): void {
         const packed = htmlSlotValue[slot];
@@ -1148,8 +1148,8 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
 /**
  * Find a buffered name. Its characters were already checked as ASCII
  * alphanumerics while scanning, so no outer-character range check is needed.
- * @param buffer Reusable character buffer.
- * @param length Number of characters to match.
+ * @param buffer - Reusable character buffer.
+ * @param length - Number of characters to match.
  * @returns The slot matching the buffered name, or -1 if no slot matches.
  */
 function findBufferedHtmlSlot(buffer: Uint8Array, length: number): number {
@@ -1201,8 +1201,8 @@ function isBufferedMiddle(
 
 /**
  * Find the longest legacy name starting at the beginning of the buffer.
- * @param buffer Reusable character buffer.
- * @param length Number of buffered characters.
+ * @param buffer - Reusable character buffer.
+ * @param length - Number of buffered characters.
  * @returns The match as `(slot << 3) | matchLength`, or -1 on a miss.
  */
 function findBufferedLegacySlot(buffer: Uint8Array, length: number): number {
@@ -1220,7 +1220,7 @@ function findBufferedLegacySlot(buffer: Uint8Array, length: number): number {
 
 /**
  * Match an XML name packed in seven-bit groups.
- * @param name Packed name accumulated across chunks.
+ * @param name - Packed name accumulated across chunks.
  * @returns The predefined entity's code point, or -1 for an unknown name.
  */
 function xmlCodePoint(name: number): number {

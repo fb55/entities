@@ -31,16 +31,20 @@ describe("Encode->decode test", () => {
     it.each(testcases)("should XML encode $input", ({ input, xml }) =>
         expect(entities.encodeXML(input)).toBe(xml),
     );
+
     it.each(testcases)(
         "should default to XML encode $input",
         ({ input, xml }) => expect(entities.encode(input)).toBe(xml),
     );
+
     it.each(testcases)("should XML decode $xml", ({ input, xml }) =>
         expect(entities.decodeXML(xml)).toBe(input),
     );
+
     it.each(testcases)("should default to XML decode $xml", ({ input, xml }) =>
         expect(entities.decode(xml)).toBe(input),
     );
+
     it.each(testcases)(
         "should default strict to XML decode $xml",
         ({ input, xml }) =>
@@ -48,9 +52,11 @@ describe("Encode->decode test", () => {
                 entities.decode(xml, { mode: entities.DecodingMode.Strict }),
             ).toBe(input),
     );
+
     it.each(testcases)("should HTML encode $input", ({ input, html }) =>
         expect(entities.encodeHTML(input)).toBe(html),
     );
+
     it.each(testcases)("should HTML decode $html", ({ input, html }) =>
         expect(entities.decodeHTML(html)).toBe(input),
     );
@@ -63,6 +69,7 @@ describe("Encode->decode test", () => {
     it("should encode data URIs (issue #16)", () => {
         const data =
             "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAALAAABAAEAAAIBRAA7";
+
         expect(entities.decode(entities.encode(data))).toBe(data);
     });
 
@@ -71,6 +78,7 @@ describe("Encode->decode test", () => {
             const char = String.fromCharCode(index);
             const encoded = entities.encodeHTML(char);
             const decoded = entities.decodeHTML(encoded);
+
             expect(decoded).toBe(char);
         }
     });
@@ -132,6 +140,7 @@ describe("scan-path consistency (regex jump vs inline scan)", () => {
      * regex path even if that constant is retuned upward.
      */
     const prefix = "a".repeat(INLINE_SCAN_WINDOW * 4);
+
     it.each([
         ["encodeHTML", entities.encodeHTML],
         ["encodeNonAsciiHTML", entities.encodeNonAsciiHTML],
@@ -145,6 +154,7 @@ describe("scan-path consistency (regex jump vs inline scan)", () => {
                 const viaRegex = encoder(prefix + ch).slice(prefix.length);
                 if (viaRegex !== inline) mismatches.push(code);
             }
+
             expect(mismatches).toStrictEqual([]);
         },
     );

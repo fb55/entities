@@ -1,5 +1,5 @@
 /**
- * @param char Code unit matched by one of the escape regexes.
+ * @param char - Code unit matched by one of the escape regexes.
  * @returns The named reference for the matched XML special character or non-breaking space.
  */
 function getEscape(char: number): string {
@@ -35,7 +35,7 @@ export const xmlEncodeRegex: RegExp = /["&'<>\u0080-\uFFFF]/g;
 
 /**
  * Check a UTF-16 code unit against the escape set used by {@link encodeXML}.
- * @param code Code unit to test.
+ * @param code - Code unit to test.
  * @returns Whether the unit is non-ASCII or one of the five XML special characters.
  */
 function isXmlEscapable(code: number): boolean {
@@ -51,7 +51,7 @@ function isXmlEscapable(code: number): boolean {
  *
  * If a character has no equivalent entity, a numeric decimal reference
  * (eg. `&#252;`) will be used.
- * @param input Input string to encode.
+ * @param input - Input string to encode.
  * @returns The input with named references for XML special characters and decimal references for non-ASCII characters.
  */
 export function encodeXML(input: string): string {
@@ -113,16 +113,16 @@ export function encodeXML(input: string): string {
  *
  * Have a look at `escapeUTF8` if you want a more concise output at the expense
  * of reduced transportability.
- * @param data String to escape.
+ * @param data - String to escape.
  */
 export const escape: typeof encodeXML = encodeXML;
 
 /**
  * Escape `data` using `re`, mapping each matched character to its entity.
  * Every match is one UTF-16 code unit, so its index is `lastIndex - 1`.
- * @param re Global regex matching exactly the characters to escape
+ * @param re - Global regex matching exactly the characters to escape
  *   (`"`, `&`, `'`, `<`, `>`, `\u00A0` at most).
- * @param data String to escape.
+ * @param data - String to escape.
  * @returns The input with matched characters replaced by their named references.
  */
 function escapeWithRegex(re: RegExp, data: string): string {
@@ -147,7 +147,7 @@ const xmlEscapeRegex = /["&'<>]/g;
  * Encodes all characters not valid in XML documents using XML entities.
  *
  * Note that the output will be character-set dependent.
- * @param data String to escape.
+ * @param data - String to escape.
  * @returns The input with XML special characters escaped and other characters left as-is.
  */
 export function escapeUTF8(data: string): string {
@@ -159,7 +159,7 @@ const attributeEscapeRegex = /["&<>\u{A0}]/gu;
 /**
  * Encodes all characters that have to be escaped in HTML attributes,
  * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
- * @param data String to escape.
+ * @param data - String to escape.
  * @returns A string escaped for a double-quoted HTML attribute value.
  */
 export function escapeAttribute(data: string): string {
@@ -174,7 +174,7 @@ const textEscapeRegexWithoutNbsp = /[&<>]/g;
 /**
  * Encodes all characters that have to be escaped in HTML text,
  * following {@link https://html.spec.whatwg.org/multipage/parsing.html#escapingString}.
- * @param data String to escape.
+ * @param data - String to escape.
  * @returns A string with ampersands, angle brackets, and non-breaking spaces escaped for HTML text.
  */
 export function escapeText(data: string): string {

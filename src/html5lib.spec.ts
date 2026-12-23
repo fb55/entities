@@ -64,8 +64,8 @@ const MINIMUM_INCLUDED_TESTS = 4000;
 /**
  * Decodes a string by feeding an `HtmlEntityDecoder` one character per chunk,
  * exercising the streaming state machine across chunk boundaries.
- * @param input The string to decode.
- * @param mode The decoding mode to use for each entity.
+ * @param input - The string to decode.
+ * @param mode - The decoding mode to use for each entity.
  * @returns The decoded string.
  */
 function decodeStreaming(input: string, mode: DecodingMode): string {
@@ -118,7 +118,7 @@ type FixtureCase = [
 /**
  * Applies the mechanical filter documented above and maps each included
  * fixture to an executable assertion.
- * @param tests The tests of a fixture file.
+ * @param tests - The tests of a fixture file.
  * @returns The runnable cases for the file.
  */
 function collectCases(tests: TokenizerTest[]): FixtureCase[] {
@@ -207,6 +207,7 @@ if (existsSync(fixtureDirectory)) {
                     mode === DecodingMode.Attribute
                         ? decodeHTMLAttribute
                         : decodeHTML;
+
                 expect(decode(input)).toBe(expected);
                 expect(decodeStreaming(input, mode)).toBe(expected);
             });
@@ -230,6 +231,7 @@ if (existsSync(fixtureDirectory)) {
     console.warn(
         "Skipping html5lib-tests fixtures: submodule not initialized. Run `git submodule update --init` to enable them.",
     );
+
     // oxlint-disable-next-line vitest/prefer-todo, vitest/no-disabled-tests -- Report the unavailable fixtures as skipped.
     it.skip("html5lib-tests submodule not initialized", () => {
         // Skipped: fixtures are unavailable.

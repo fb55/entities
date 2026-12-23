@@ -30,7 +30,7 @@ console.log(`Done!  Data: ${serialized.length} chars`);
  * are stored as flat entries at their code point, instead of as children of
  * the high surrogate (U+D835).  This eliminates the large D835 surrogate
  * block and reduces the serialized data size significantly.
- * @param map Entity names and their decoded values.
+ * @param map - Entity names and their decoded values.
  */
 function getTrie(map: Record<string, string>): Map<number, TrieNode> {
     const trie = new Map<number, TrieNode>();

@@ -61,7 +61,7 @@
     "devDependencies": {
         "@types/node": "^26.6.12",
         "oxfmt": "^0.83.0",
-        "oxlint": "^1.94.0",
+        "oxlint": "^1.98.0",
         "oxlint-tsgolint": "^7.1.2000",
         "tsx": "^4.23.16",
         "typeref": "^0.3.0",

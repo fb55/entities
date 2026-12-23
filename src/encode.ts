@@ -174,7 +174,7 @@ const numericReference = (cp: number): string => `&#${cp};`;
  * C1 controls (U+0080–U+009F) are written as numeric references, and HTML
  * decoding maps 27 of those references to Windows-1252 characters, so they do
  * not round-trip; `escapeUTF8` leaves the controls as is.
- * @param input Input string to encode.
+ * @param input - Input string to encode.
  * @returns The input with named HTML references where available and decimal references for other characters that require encoding.
  */
 export function encodeHTML(input: string): string {
@@ -190,7 +190,7 @@ export function encodeHTML(input: string): string {
  * C1 controls (U+0080–U+009F) are written as numeric references, and HTML
  * decoding maps 27 of those references to Windows-1252 characters, so they do
  * not round-trip; `escapeUTF8` leaves the controls as is.
- * @param input Input string to encode.
+ * @param input - Input string to encode.
  * @returns The input with XML special characters and non-ASCII characters encoded using HTML references.
  */
 export function encodeNonAsciiHTML(input: string): string {
@@ -199,8 +199,8 @@ export function encodeNonAsciiHTML(input: string): string {
 
 /**
  * Check a UTF-16 code unit against the encoder's escape set.
- * @param bitset Bitset of ASCII characters to encode.
- * @param code Code unit to test.
+ * @param bitset - Bitset of ASCII characters to encode.
+ * @param code - Code unit to test.
  * @returns Whether the unit is non-ASCII or its ASCII bit is set.
  */
 function isEncodable(bitset: Uint32Array, code: number): boolean {

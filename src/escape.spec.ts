@@ -27,6 +27,7 @@ describe("escape HTML", () => {
 
     it("should escape long HTML text", () => {
         const input = `<a " long value > & 'x' with spaces`;
+
         expect(entities.escapeText(input)).toBe(
             `&lt;a " long value &gt; &amp; 'x' with spaces`,
         );
@@ -56,6 +57,7 @@ describe("encodeXML scan", () => {
          * path, for both an ASCII special and a non-ASCII character.
          */
         const span = "a".repeat(64);
+
         expect(entities.encodeXML(`${span}&${span}`)).toBe(
             `${span}&amp;${span}`,
         );
@@ -66,8 +68,10 @@ describe("encodeXML scan", () => {
         // The trailing surrogate is skipped; the code point comes from the pair.
         expect(entities.encodeXML("x😀x")).toBe("x&#128512;x");
         expect(entities.encodeXML("😀🐊")).toBe("&#128512;&#128010;");
+
         // Pair located by the regex (after a clean span past the window).
         const span = "a".repeat(40);
+
         expect(entities.encodeXML(`${span}😀`)).toBe(`${span}&#128512;`);
     });
 
@@ -78,8 +82,10 @@ describe("encodeXML scan", () => {
          */
         expect(entities.encodeXML("a\u{D83D}b")).toBe("a&#55357;b");
         expect(entities.encodeXML("a\u{DE00}b")).toBe("a&#56832;b");
+
         const prefix = "a".repeat(40);
         const loneSurrogate = String.fromCharCode(0xd8_3d);
+
         expect(entities.encodeXML(`${prefix}${loneSurrogate}`)).toBe(
             `${prefix}&#55357;`,
         );
@@ -94,8 +100,11 @@ describe("encodeXML scan", () => {
          * would land beyond the `&` and drop it.
          */
         const long = "a".repeat(100);
+
         expect(entities.encodeXML(`${long}&`)).toBe(`${long}&amp;`);
+
         const short = "a".repeat(40);
+
         expect(entities.encodeXML(`${short}&`)).toBe(`${short}&amp;`);
     });
 });
