@@ -159,7 +159,9 @@ const XML_BITSET = /* #__PURE__ */ new Uint32Array([0, XML_BITSET_VALUE, 0, 0]);
 // No `u` flag, so lone surrogates match by code unit.
 const HTML_ENCODE_RE = /[\t\n\f!-/:-@[-`{-}\u0080-\uFFFF]/g;
 
-const numericReference = (cp: number): string => `&#${cp};`;
+function numericReference(cp: number): string {
+    return `&#${cp};`;
+}
 
 /**
  * Encodes all characters in the input using HTML entities. This includes
