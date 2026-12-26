@@ -20,15 +20,6 @@ const CHAR_SEMI = 59; // ";"
 const CHAR_EQUALS = 61; // "="
 const CHAR_ZERO = 48; // "0"
 const CHAR_LOWER_A = 97; // "a"
-const CHAR_LOWER_G = 103; // "g"
-const CHAR_LOWER_L = 108; // "l"
-const CHAR_LOWER_M = 109; // "m"
-const CHAR_LOWER_O = 111; // "o"
-const CHAR_LOWER_P = 112; // "p"
-const CHAR_LOWER_Q = 113; // "q"
-const CHAR_LOWER_S = 115; // "s"
-const CHAR_LOWER_T = 116; // "t"
-const CHAR_LOWER_U = 117; // "u"
 const CHAR_LOWER_X = 120; // "x"
 const CHAR_UPPER_A = 65; // "A"
 
@@ -355,64 +346,6 @@ function findLongClassMatch(
         }
     }
     return -1;
-}
-
-/**
- * Match one of XML's five predefined entities (name plus the terminating
- * semicolon) at `start`. All five patterns are decided within five characters
- * of `start`, so the entity set ships no decode data.
- * @param input - Input text.
- * @param start - Index of the name's first character (right after the `&`).
- * @returns The match as `(consumedLength << 7) | codePoint`, with the semicolon counted in `consumedLength`, or -1 on a miss.
- */
-function matchXmlEntity(input: string, start: number): number {
-    /*
-     * Direct char-code compares: `startsWith` costs a builtin call per
-     * probe, measured ~10% of entity-dense XML decode. Loads stay inside
-     * the cases so the miss path (`default`) pays nothing.
-     */
-    switch (input.charCodeAt(start)) {
-        case CHAR_LOWER_L: {
-            return input.charCodeAt(start + 1) === CHAR_LOWER_T &&
-                input.charCodeAt(start + 2) === CHAR_SEMI
-                ? (3 << 7) | 0x3c
-                : -1;
-        }
-        case CHAR_LOWER_G: {
-            return input.charCodeAt(start + 1) === CHAR_LOWER_T &&
-                input.charCodeAt(start + 2) === CHAR_SEMI
-                ? (3 << 7) | 0x3e
-                : -1;
-        }
-        case CHAR_LOWER_A: {
-            const c1 = input.charCodeAt(start + 1);
-            const c2 = input.charCodeAt(start + 2);
-            if (
-                c1 === CHAR_LOWER_M &&
-                c2 === CHAR_LOWER_P &&
-                input.charCodeAt(start + 3) === CHAR_SEMI
-            ) {
-                return (4 << 7) | 0x26;
-            }
-            return c1 === CHAR_LOWER_P &&
-                c2 === CHAR_LOWER_O &&
-                input.charCodeAt(start + 3) === CHAR_LOWER_S &&
-                input.charCodeAt(start + 4) === CHAR_SEMI
-                ? (5 << 7) | 0x27
-                : -1;
-        }
-        case CHAR_LOWER_Q: {
-            return input.charCodeAt(start + 1) === CHAR_LOWER_U &&
-                input.charCodeAt(start + 2) === CHAR_LOWER_O &&
-                input.charCodeAt(start + 3) === CHAR_LOWER_T &&
-                input.charCodeAt(start + 4) === CHAR_SEMI
-                ? (5 << 7) | 0x22
-                : -1;
-        }
-        default: {
-            return -1;
-        }
-    }
 }
 
 /**
@@ -1262,15 +1195,6 @@ export class XmlEntityDecoder extends EntityDecoderBase {
 
     protected stateNamedEntity(input: string, offset: number): number {
         const inputLength = input.length;
-        if (this.consumed === 1 && offset + 5 <= inputLength) {
-            // Fast path: all five patterns are decided within five chars.
-            const packed = matchXmlEntity(input, offset);
-            if (packed < 0) return 0;
-            const consumed = (this.consumed = (packed >> 7) + 1);
-            this.emitCodePoint(packed & 127, consumed);
-            return consumed;
-        }
-
         // XML names need at most four seven-bit characters, fitting in 28 bits.
         let { result, consumed } = this;
         for (let index = offset; index < inputLength; index++) {
@@ -1280,7 +1204,7 @@ export class XmlEntityDecoder extends EntityDecoderBase {
                 if (codePoint < 0) return 0;
                 this.consumed = consumed + 1;
                 this.emitCodePoint(codePoint, this.consumed);
-                return this.consumed;
+                return consumed + 1;
             }
             if (consumed >= 5 || (char - CHAR_LOWER_A) >>> 0 > 25) return 0;
             result = (result << 7) | char;
