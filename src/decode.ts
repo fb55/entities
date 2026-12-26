@@ -430,12 +430,15 @@ function nextOffset(input: string, last: number): number {
 }
 
 /**
- * Synchronous HTML decoder, shared by all three decoding modes.
- * @param input - String to decode.
- * @param mode - Decoding mode for named entities.
- * @returns The input with recognized HTML references replaced, preserving unrecognized text.
+ * Decodes an HTML string.
+ * @param input - The string to decode.
+ * @param mode - The decoding mode.
+ * @returns The decoded string.
  */
-function decodeHtmlText(input: string, mode: DecodingMode): string {
+export function decodeHTML(
+    input: string,
+    mode: DecodingMode = DecodingMode.Legacy,
+): string {
     const isLegacyAllowed = mode !== DecodingMode.Strict;
     let offset = input.indexOf("&");
     if (offset < 0) return input;
@@ -542,25 +545,12 @@ function decodeHtmlText(input: string, mode: DecodingMode): string {
 }
 
 /**
- * Decodes an HTML string.
- * @param htmlString - The string to decode.
- * @param mode - The decoding mode.
- * @returns The decoded string.
- */
-export function decodeHTML(
-    htmlString: string,
-    mode: DecodingMode = DecodingMode.Legacy,
-): string {
-    return decodeHtmlText(htmlString, mode);
-}
-
-/**
  * Decodes an HTML string in an attribute.
  * @param htmlAttribute - The string to decode.
  * @returns The decoded string.
  */
 export function decodeHTMLAttribute(htmlAttribute: string): string {
-    return decodeHtmlText(htmlAttribute, DecodingMode.Attribute);
+    return decodeHTML(htmlAttribute, DecodingMode.Attribute);
 }
 
 /**
@@ -570,7 +560,7 @@ export function decodeHTMLAttribute(htmlAttribute: string): string {
  * @returns The decoded string.
  */
 export function decodeHTMLStrict(htmlString: string): string {
-    return decodeHtmlText(htmlString, DecodingMode.Strict);
+    return decodeHTML(htmlString, DecodingMode.Strict);
 }
 
 /**
