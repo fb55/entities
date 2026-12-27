@@ -134,11 +134,11 @@ function collectCases(tests: TokenizerTest[]): FixtureCase[] {
             continue;
         }
 
-        const unescape = (value: string): string => {
+        function unescape(value: string): string {
             if (test.doubleEscaped !== true) return value;
             // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The fixture stores the escaped contents of a JSON string.
             return JSON.parse(`"${value}"`) as string;
-        };
+        }
         const input = unescape(test.input);
 
         if (
