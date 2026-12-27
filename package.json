@@ -19,9 +19,7 @@
     },
     "funding": "https://github.com/fb55/entities?sponsor=1",
     "files": [
-        "dist",
-        "src",
-        "!**/*.spec.ts"
+        "dist"
     ],
     "type": "module",
     "sideEffects": false,
