@@ -465,6 +465,26 @@ describe("Streaming entity decoders", () => {
         });
     });
 
+    it.each([1, 5])(
+        "should return the length of an XML entity whose callback starts the next one (%i-char writes)",
+        (chunkSize) => {
+            const decoder = new XmlEntityDecoder(() =>
+                decoder.startEntity(DecodingMode.Strict),
+            );
+            decoder.startEntity(DecodingMode.Strict);
+
+            let consumed = -1;
+            for (let index = 0; index < 5; index += chunkSize) {
+                consumed = decoder.write(
+                    "quot;".slice(index, index + chunkSize),
+                    0,
+                );
+            }
+
+            expect(consumed).toBe(6);
+        },
+    );
+
     it("should not remap C1 numeric references when using the XML decoder", () => {
         const callback = vi.fn();
         const decoder = new XmlEntityDecoder(callback);
