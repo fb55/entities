@@ -76,8 +76,6 @@ const htmlTrie: Map<number, EncodeTrieNode> = (() => {
         return entity;
     }
 
-    const astralEntries: [number, string][] = [];
-
     while (cursor < data.length) {
         lastKey += readGap() + 1;
 
@@ -102,34 +100,21 @@ const htmlTrie: Map<number, EncodeTrieNode> = (() => {
         } else if (lastKey < 0x80) {
             asciiEntities[lastKey] = entityValue;
         } else if (lastKey > 0xff_ff) {
-            astralEntries.push([lastKey, entityValue!]);
+            // Astral code points are keyed by their surrogate pair.
+            const hi = 0xd8_00 | ((lastKey - 0x1_00_00) >> 10);
+            const lo = 0xdc_00 | ((lastKey - 0x1_00_00) & 0x3_ff);
+            const branch = trie.get(hi);
+            if (typeof branch === "object") {
+                branch.next.set(lo, entityValue!);
+            } else {
+                trie.set(hi, {
+                    value: null,
+                    next: new Map([[lo, entityValue!]]),
+                });
+            }
         } else {
             trie.set(lastKey, entityValue!);
         }
-    }
-
-    /*
-     * Batch-insert astral entries as surrogate-pair trie nodes.
-     * Entries are sorted by code point, so same-high-surrogate groups
-     * are contiguous — no intermediate grouping Map needed.
-     */
-    let astralIndex = 0;
-    while (astralIndex < astralEntries.length) {
-        const hi =
-            0xd8_00 | ((astralEntries[astralIndex][0] - 0x1_00_00) >> 10);
-        const children: [number, string][] = [];
-        while (
-            astralIndex < astralEntries.length &&
-            (0xd8_00 | ((astralEntries[astralIndex][0] - 0x1_00_00) >> 10)) ===
-                hi
-        ) {
-            const lo =
-                0xdc_00 |
-                ((astralEntries[astralIndex][0] - 0x1_00_00) & 0x3_ff);
-            children.push([lo, astralEntries[astralIndex][1]]);
-            astralIndex++;
-        }
-        trie.set(hi, { value: null, next: new Map(children) });
     }
 
     return trie;
@@ -295,47 +280,30 @@ function encodeHTMLTrieRe(
         if (out == null) out = input.substring(0, index);
         else if (last !== index) out += input.substring(last, index);
 
-        if (char < 0x80) {
-            const node = asciiEntities[char];
-            if (typeof node === "object" && node !== null) {
-                // Multi-code-point entity first (e.g. < + U+20D2 → &nvlt;).
-                if (index + 1 < length) {
-                    const value = node.next.get(input.charCodeAt(index + 1));
-                    if (value != null) {
-                        out += value;
-                        last = index += 2;
-                        continue;
-                    }
+        let node: EncodeTrieNode | undefined | null =
+            char < 0x80 ? asciiEntities[char] : htmlTrie.get(char);
+
+        if (typeof node === "object" && node !== null) {
+            // Multi-code-point entity first (e.g. < + U+20D2 → &nvlt;).
+            if (index + 1 < length) {
+                const value = node.next.get(input.charCodeAt(index + 1));
+                if (value != null) {
+                    out += value;
+                    last = index += 2;
+                    continue;
                 }
-                out += node.value ?? numericReference(char);
-            } else {
-                out += node ?? numericReference(char);
             }
+            node = node.value;
+        }
+
+        if (node == null) {
+            // No named entity exists; emit a decimal numeric reference.
+            const cp = input.codePointAt(index)!;
+            out += numericReference(cp);
+            // Astral code points consume two UTF-16 code units.
+            if (cp !== char) index++;
         } else {
-            // Non-ASCII: full trie lookup with multi-char entity support.
-            let node: EncodeTrieNode | undefined | null = htmlTrie.get(char);
-
-            if (typeof node === "object") {
-                if (index + 1 < length) {
-                    const value = node.next.get(input.charCodeAt(index + 1));
-                    if (value != null) {
-                        out += value;
-                        last = index += 2;
-                        continue;
-                    }
-                }
-                node = node.value;
-            }
-
-            if (node == null) {
-                // No named entity exists; emit a decimal numeric reference.
-                const cp = input.codePointAt(index)!;
-                out += numericReference(cp);
-                // Astral code points consume two UTF-16 code units.
-                if (cp !== char) index++;
-            } else {
-                out += node;
-            }
+            out += node;
         }
         last = index += 1;
     }
