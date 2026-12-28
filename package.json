@@ -19,7 +19,8 @@
     },
     "funding": "https://github.com/fb55/entities?sponsor=1",
     "files": [
-        "dist"
+        "dist",
+        "!**/*.map"
     ],
     "type": "module",
     "sideEffects": false,
