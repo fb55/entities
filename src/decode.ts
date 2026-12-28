@@ -651,8 +651,9 @@ abstract class EntityDecoderBase {
         /**
          * The function that is called when a codepoint is decoded.
          *
-         * For multi-byte named entities, this will be called multiple times,
-         * with the second codepoint, and the same `consumed` value.
+         * For named entities that stand for two codepoints, this will be called
+         * twice, the second time with the second codepoint and the same
+         * `consumed` value.
          * @param codepoint - The decoded codepoint.
          * @param consumed - The number of bytes consumed by the decoder.
          */
@@ -908,16 +909,17 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
     private readonly nameBuffer = new Uint8Array(32);
 
     /**
-     * Emit the replacement for a matched slot. Values are at most two
-     * UTF-16 code units; like previous versions, each unit is emitted as
-     * its own callback (surrogate halves included).
+     * Emit the replacement for a matched slot: one code point, or two for
+     * names such as `&NotEqualTilde;`. Values are at most two UTF-16 code
+     * units, so a surrogate pair is always the whole value.
      * @param slot - The matched slot.
      */
     private emitSlot(slot: number): void {
         const packed = htmlSlotValue[slot];
         const off = packed >> 2;
-        this.emitCodePoint(htmlValues.charCodeAt(off), this.consumed);
-        if ((packed & 1) !== 0) {
+        const codePoint = htmlValues.codePointAt(off)!;
+        this.emitCodePoint(codePoint, this.consumed);
+        if ((packed & 1) !== 0 && codePoint <= 0xff_ff) {
             this.emitCodePoint(htmlValues.charCodeAt(off + 1), this.consumed);
         }
     }
