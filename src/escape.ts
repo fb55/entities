@@ -167,8 +167,8 @@ export function escapeAttribute(data: string): string {
 }
 
 const textEscapeRegex = /[&<>\u{A0}]/gu;
-// With U+00A0 in the class, scanning past spaces is slow, so long input without
-// one uses a smaller class. Short input skips the check: it slows single words.
+// With U+00A0 in the class, scanning past spaces is slow, so long input
+// uses a smaller class and handles non-breaking spaces separately.
 const textEscapeRegexWithoutNbsp = /[&<>]/g;
 
 /**
@@ -178,10 +178,11 @@ const textEscapeRegexWithoutNbsp = /[&<>]/g;
  * @returns A string with ampersands, angle brackets, and non-breaking spaces escaped for HTML text.
  */
 export function escapeText(data: string): string {
-    return escapeWithRegex(
-        data.length < 32 || data.includes("\u{A0}")
-            ? textEscapeRegex
-            : textEscapeRegexWithoutNbsp,
-        data,
-    );
+    if (data.length < 32) return escapeWithRegex(textEscapeRegex, data);
+
+    const escaped = escapeWithRegex(textEscapeRegexWithoutNbsp, data);
+    // Replace non-breaking spaces last so the new ampersands stay intact.
+    return data.includes("\u{A0}")
+        ? escaped.replaceAll("\u{A0}", "&nbsp;")
+        : escaped;
 }

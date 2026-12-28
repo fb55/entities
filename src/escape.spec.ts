@@ -34,6 +34,9 @@ describe("escape HTML", () => {
         expect(entities.escapeText(`${input}\u{A0}`)).toBe(
             `&lt;a " long value &gt; &amp; 'x' with spaces&nbsp;`,
         );
+        expect(entities.escapeText(`\u{A0}${input}\u{A0}&\u{A0}`)).toBe(
+            `&nbsp;&lt;a " long value &gt; &amp; 'x' with spaces&nbsp;&amp;&nbsp;`,
+        );
     });
 });
 
