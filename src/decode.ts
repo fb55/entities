@@ -776,19 +776,18 @@ abstract class EntityDecoderBase {
             return 0;
         }
 
-        this.emitCodePoint(
-            this.replaceNumericCodePoint(this.result),
-            this.consumed,
-        );
+        const { consumed, result } = this;
+
+        this.emitCodePoint(this.replaceNumericCodePoint(result), consumed);
 
         if (this.errors) {
             if (lastCp !== CHAR_SEMI) {
                 this.errors.missingSemicolonAfterCharacterReference();
             }
-            this.errors.validateNumericCharacterReference(this.result);
+            this.errors.validateNumericCharacterReference(result);
         }
 
-        return this.consumed;
+        return consumed;
     }
 
     /**
@@ -913,15 +912,20 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
      * names such as `&NotEqualTilde;`. Values are at most two UTF-16 code
      * units, so a surrogate pair is always the whole value.
      * @param slot - The matched slot.
+     * @param consumed - The number of characters consumed, including `&`.
+     * @returns The `consumed` count so callers do not re-read `this.consumed`
+     *   if the callback starts the next entity.
      */
-    private emitSlot(slot: number): void {
+    private emitSlot(slot: number, consumed: number): number {
+        this.consumed = consumed;
         const packed = htmlSlotValue[slot];
         const off = packed >> 2;
         const codePoint = htmlValues.codePointAt(off)!;
-        this.emitCodePoint(codePoint, this.consumed);
+        this.emitCodePoint(codePoint, consumed);
         if ((packed & 1) !== 0 && codePoint <= 0xff_ff) {
-            this.emitCodePoint(htmlValues.charCodeAt(off + 1), this.consumed);
+            this.emitCodePoint(htmlValues.charCodeAt(off + 1), consumed);
         }
+        return consumed;
     }
 
     override startEntity(decodeMode: DecodingMode): void {
@@ -949,12 +953,11 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
                 );
                 if (packed >= 0) {
                     const length = packed & 63;
-                    this.consumed = length + 1;
-                    this.emitSlot(packed >> 6);
+                    const consumed = this.emitSlot(packed >> 6, length + 1);
                     if (input.charCodeAt(offset + length - 1) !== CHAR_SEMI) {
                         this.errors?.missingSemicolonAfterCharacterReference();
                     }
-                    return this.consumed;
+                    return consumed;
                 }
                 // The window decides every exact or legacy candidate.
                 return 0;
@@ -975,9 +978,7 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
                 if (input.charCodeAt(offset + length) === CHAR_SEMI) {
                     const slot = findSlotHtml(input, offset, length);
                     if (slot >= 0) {
-                        this.consumed = length + 2;
-                        this.emitSlot(slot);
-                        return this.consumed;
+                        return this.emitSlot(slot, length + 2);
                     }
                 }
             }
@@ -993,10 +994,12 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
                         ) {
                             return 0;
                         }
-                        this.consumed = matchLength + 1;
-                        this.emitSlot(packed >> 3);
+                        const consumed = this.emitSlot(
+                            packed >> 3,
+                            matchLength + 1,
+                        );
                         this.errors?.missingSemicolonAfterCharacterReference();
-                        return this.consumed;
+                        return consumed;
                     }
                 }
                 // No long names in this class: the probes were exhaustive.
@@ -1025,9 +1028,7 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
         if (terminator === CHAR_SEMI && (runLength - 2) >>> 0 <= 29) {
             const slot = findBufferedHtmlSlot(this.nameBuffer, runLength);
             if (slot >= 0) {
-                this.consumed = runLength + 2;
-                this.emitSlot(slot);
-                return this.consumed;
+                return this.emitSlot(slot, runLength + 2);
             }
         }
         if (this.decodeMode !== DecodingMode.Strict && runLength >= 2) {
@@ -1041,10 +1042,9 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
                     isEntityInAttributeInvalidEnd(next)
                 )
                     return 0;
-                this.consumed = length + 1;
-                this.emitSlot(packed >> 3);
+                const consumed = this.emitSlot(packed >> 3, length + 1);
                 this.errors?.missingSemicolonAfterCharacterReference();
-                return this.consumed;
+                return consumed;
             }
         }
         return 0;
@@ -1063,10 +1063,9 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
         ) {
             return 0;
         }
-        this.consumed = (packed & 7) + 1;
-        this.emitSlot(packed >> 3);
+        const consumed = this.emitSlot(packed >> 3, (packed & 7) + 1);
         this.errors?.missingSemicolonAfterCharacterReference();
-        return this.consumed;
+        return consumed;
     }
 }
 

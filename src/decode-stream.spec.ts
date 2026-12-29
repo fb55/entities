@@ -485,6 +485,110 @@ describe("Streaming entity decoders", () => {
         },
     );
 
+    it.each([
+        [
+            "in-chunk short exact",
+            DecodingMode.Strict,
+            `amp;${" ".repeat(20)}`,
+            5,
+        ],
+        [
+            "in-chunk long class",
+            DecodingMode.Strict,
+            `CounterClockwiseContourIntegral;${" ".repeat(5)}`,
+            33,
+        ],
+        ["in-chunk legacy", DecodingMode.Legacy, `amp${" ".repeat(20)}`, 4],
+        ["buffered exact", DecodingMode.Strict, "amp;", 5],
+        ["buffered legacy", DecodingMode.Legacy, "amp ", 4],
+    ] as const)(
+        "should return the length of an HTML entity whose callback starts the next one (%s)",
+        (_name, mode, input, expected) => {
+            const decoder = new HtmlEntityDecoder(() =>
+                decoder.startEntity(DecodingMode.Strict),
+            );
+            decoder.startEntity(mode);
+
+            expect(decoder.write(input, 0)).toBe(expected);
+        },
+    );
+
+    it("should return the length of a legacy HTML entity ended at EOF whose callback starts the next one", () => {
+        const decoder = new HtmlEntityDecoder(() =>
+            decoder.startEntity(DecodingMode.Strict),
+        );
+        decoder.startEntity(DecodingMode.Legacy);
+
+        expect(decoder.write("amp", 0)).toBe(-1);
+        expect(decoder.end()).toBe(4);
+    });
+
+    it.each([
+        ["buffered", "NotEqualTilde;"],
+        ["in-chunk", `NotEqualTilde;${" ".repeat(20)}`],
+    ] as const)(
+        "should preserve consumed count across both callbacks of a two-code-point HTML entity (%s)",
+        (_name, input) => {
+            const calls: [number, number][] = [];
+            const decoder = new HtmlEntityDecoder((cp, consumed) => {
+                calls.push([cp, consumed]);
+                decoder.startEntity(DecodingMode.Strict);
+            });
+            decoder.startEntity(DecodingMode.Strict);
+
+            expect(decoder.write(input, 0)).toBe(15);
+            expect(calls).toStrictEqual([
+                [0x22_42, 15],
+                [0x03_38, 15],
+            ]);
+        },
+    );
+
+    it.each([
+        ["HTML", "#65;", HtmlEntityDecoder, DecodingMode.Strict, 5, 65],
+        ["HTML", "#x41;", HtmlEntityDecoder, DecodingMode.Strict, 6, 65],
+        ["XML", "#65;", XmlEntityDecoder, DecodingMode.Strict, 5, 65],
+        ["XML", "#x41;", XmlEntityDecoder, DecodingMode.Strict, 6, 65],
+    ] as const)(
+        "should preserve consumed count and numeric value when a %s callback starts the next entity (%s)",
+        (_label, input, Decoder, mode, expected, expectedCode) => {
+            const validateNumericCharacterReference = vi.fn();
+            const decoder = new Decoder(
+                () => decoder.startEntity(DecodingMode.Strict),
+                {
+                    missingSemicolonAfterCharacterReference: vi.fn(),
+                    absenceOfDigitsInNumericCharacterReference: vi.fn(),
+                    validateNumericCharacterReference,
+                },
+            );
+            decoder.startEntity(mode);
+
+            expect(decoder.write(input, 0)).toBe(expected);
+            expect(
+                validateNumericCharacterReference,
+            ).toHaveBeenCalledExactlyOnceWith(expectedCode);
+        },
+    );
+
+    it("should preserve consumed count and numeric value for a legacy numeric entity ended at EOF", () => {
+        const validateNumericCharacterReference = vi.fn();
+        const decoder = new HtmlEntityDecoder(
+            () => decoder.startEntity(DecodingMode.Strict),
+            {
+                missingSemicolonAfterCharacterReference: vi.fn(),
+                absenceOfDigitsInNumericCharacterReference: vi.fn(),
+                validateNumericCharacterReference,
+            },
+        );
+        decoder.startEntity(DecodingMode.Legacy);
+
+        expect(decoder.write("#65", 0)).toBe(-1);
+        expect(decoder.end()).toBe(4);
+        expect(
+            validateNumericCharacterReference,
+        ).toHaveBeenCalledExactlyOnceWith(65);
+    });
+
     it("should not remap C1 numeric references when using the XML decoder", () => {
         const callback = vi.fn();
         const decoder = new XmlEntityDecoder(callback);
