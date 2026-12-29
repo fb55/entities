@@ -19,7 +19,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7.0.1
-            - uses: actions/setup-node@d86ebcd40b3cb50b156bfa44dd277faf38282d12
+            - uses: actions/setup-node@ebcb37d84df9ac7f6d8499870d7b519060d3c7f1
               with:
                   node-version: "${{ env.NODE }}"
                   cache: "npm"
