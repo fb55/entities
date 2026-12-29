@@ -193,7 +193,7 @@ takes a `charAt` (one-unit values, the vast majority) or a two-unit
 `slice`. This replaces an earlier per-slot `string[]` design: half the
 footprint and no ~1.4k value-string heap objects, for a slightly costlier
 emit. Values are at most two UTF-16 code units (the generator asserts this;
-the streaming decoder emits each unit as its own callback).
+the streaming decoder emits a surrogate pair as one code point).
 
 ## Engineering notes (V8, all measured on this code)
 

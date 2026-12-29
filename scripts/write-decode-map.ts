@@ -142,7 +142,7 @@ function buildDecodeData(
         }
         const value = entities[name];
         /*
-         * The streaming decoder emits at most two UTF-16 code units per
+         * The streaming decoder reads at most two UTF-16 code units per
          * value (`HtmlEntityDecoder.emitSlot`); WHATWG's largest values are
          * two units.
          */
