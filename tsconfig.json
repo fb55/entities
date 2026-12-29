@@ -4,8 +4,6 @@
         "target": "es2023",
         "module": "nodenext",
         "declaration": true,
-        "declarationMap": true,
-        "sourceMap": true,
         "noEmit": true,
         "types": ["node"],
 

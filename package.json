@@ -20,8 +20,7 @@
     "funding": "https://github.com/fb55/entities?sponsor=1",
     "files": [
         "dist",
-        "src",
-        "!**/*.spec.ts"
+        "!**/*.map"
     ],
     "type": "module",
     "sideEffects": false,
@@ -46,7 +45,7 @@
         "benchmark": "npm --prefix scripts/benchmark run benchmark --",
         "build": "npm run clean && tsc -p tsconfig.build.json",
         "build:decode-map": "node --import=tsx scripts/write-decode-map.ts",
-        "build:docs": "npm run build && node -e \"fs.rmSync('docs', { recursive: true, force: true })\" && typeref",
+        "build:docs": "npm run build -- --declarationMap && node -e \"fs.rmSync('docs', { recursive: true, force: true })\" && typeref",
         "build:encode-trie": "node --import=tsx scripts/write-encode-map.ts",
         "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
         "format": "npm run lint:ox -- --fix && npm run format:ox",
