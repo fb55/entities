@@ -10,33 +10,28 @@ workflows:
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/gh-pages.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@d86ebcd40b3cb50b156bfa44dd277faf38282d12'
+        - 'actions/setup-node@ebcb37d84df9ac7f6d8499870d7b519060d3c7f1'
         - 'peaceiris/actions-gh-pages@v4.1.0'
     '.github/workflows/nodejs-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v6.5.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v6.3.0'
+        - 'actions/setup-node@v7.2.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/setup-node@d86ebcd40b3cb50b156bfa44dd277faf38282d12':
+    'actions/setup-node@ebcb37d84df9ac7f6d8499870d7b519060d3c7f1':
         ref: 'main'
-        commit: 'sha1-d86ebcd40b3cb50b156bfa44dd277faf38282d12'
+        commit: 'sha1-ebcb37d84df9ac7f6d8499870d7b519060d3c7f1'
         owner_id: 44036562
         repo_id: 189476904
-    'actions/setup-node@v6.3.0':
-        ref: 'v6.3.0'
-        commit: 'sha1-53b83947a5a98c8d113130e565377fae1a50d02f'
-        owner_id: 44036562
-        repo_id: 189476904
-    'actions/setup-node@v6.5.0':
-        ref: 'v6.5.0'
-        commit: 'sha1-249970729cb0ef3589644e2896645e5dc5ba9c38'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'dependabot/fetch-metadata@v3.1.0':
