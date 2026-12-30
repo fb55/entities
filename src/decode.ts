@@ -992,7 +992,7 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
                     if (packed >= 0) {
                         const matchLength = packed & 7;
                         const next = input.charCodeAt(offset + matchLength);
-                        // oxlint-disable-next-line max-depth -- Attributes are the exception to the exception.
+                        // oxlint-disable-next-line max-depth -- Legacy entities in attributes have an extra invalid-end check.
                         if (
                             this.decodeMode === DecodingMode.Attribute &&
                             isEntityInAttributeInvalidEnd(next)

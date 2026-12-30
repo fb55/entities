@@ -150,8 +150,10 @@ export default defineConfig({
         // Modern syntax and the runtime's features are fine.
         ...off(
             "no-continue",
+            // Contradicts unicorn/prefer-ternary.
             "no-ternary",
             "no-nested-ternary",
+            // Contradicts oxfmt, which removes the parentheses this rule asks for.
             "unicorn/no-nested-ternary",
             "node/no-sync",
             "import/no-nodejs-modules",

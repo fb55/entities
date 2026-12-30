@@ -712,7 +712,7 @@ describe("HtmlEntityDecoder", () => {
             validateNumericCharacterReference: vi.fn(),
         };
 
-        // oxlint-disable-next-line vitest/no-hooks -- Each test starts with new mocks.
+        // oxlint-disable-next-line vitest/no-hooks -- The tests share the error handlers, so each clears them first.
         beforeEach(() => {
             errorHandlers.missingSemicolonAfterCharacterReference.mockClear();
             errorHandlers.absenceOfDigitsInNumericCharacterReference.mockClear();
