@@ -1,4 +1,8 @@
-import { XML_BITSET_VALUE, xmlEncodeRegex } from "./escape.js";
+import {
+    XML_BITSET_VALUE,
+    XML_CONTROL_BITSET_VALUE,
+    xmlEncodeRegex,
+} from "./escape.js";
 import htmlTrieData from "./generated/encode-html.js";
 
 /**
@@ -132,7 +136,12 @@ const HTML_BITSET = /* #__PURE__ */ new Uint32Array([
     0x38_00_00_01, // 60 (`), 7B-7D ({|})
 ]);
 
-const XML_BITSET = /* #__PURE__ */ new Uint32Array([0, XML_BITSET_VALUE, 0, 0]);
+const XML_BITSET = /* #__PURE__ */ new Uint32Array([
+    XML_CONTROL_BITSET_VALUE,
+    XML_BITSET_VALUE,
+    0,
+    0,
+]);
 
 /*
  * Regex equivalent of `HTML_BITSET` (plus all non-ASCII code units, lone

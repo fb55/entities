@@ -22,25 +22,38 @@ function getEscape(char: number): string {
 export const XML_BITSET_VALUE = 0x50_00_00_c4; // 32..63 -> 34 ("),38 (&),39 ('),60 (<),62 (>)
 
 /**
+ * Bitset for C0 controls that need to be escaped in XML: every code point
+ * below U+0020 except tab (09), line feed (0A) and carriage return (0D),
+ * the only ones XML 1.0 allows. NUL (00) is left as-is: no character
+ * reference can represent it, and `&#0;` decodes to U+FFFD.
+ */
+export const XML_CONTROL_BITSET_VALUE = 0xff_ff_d9_fe;
+
+/**
  * Matches exactly the characters `encodeXML` escapes: the five XML special
- * characters plus every non-ASCII code unit (lone surrogates included — no
- * `u` flag). Kept in sync with `XML_BITSET_VALUE`.
+ * characters, the C0 controls XML does not allow, plus every non-ASCII code
+ * unit (lone surrogates included — no `u` flag). Kept in sync with
+ * `XML_BITSET_VALUE` and `XML_CONTROL_BITSET_VALUE`.
  *
  * Shared with `encodeNonAsciiHTML` in `encode.ts`. Because the regex is
  * stateful (`g` flag), every call site must set `lastIndex` before use.
  */
 // No `u` flag, so lone surrogates match by code unit.
 // oxlint-disable-next-line typescript/no-inferrable-types -- Isolated declarations require a type annotation on this exported regex.
-export const xmlEncodeRegex: RegExp = /["&'<>\u0080-\uFFFF]/g;
+export const xmlEncodeRegex: RegExp =
+    // oxlint-disable-next-line no-control-regex -- Matching C0 controls is the point.
+    /["&'<>\u0001-\u0008\u000B\u000C\u000E-\u001F\u0080-\uFFFF]/g;
 
 /**
  * Check a UTF-16 code unit against the escape set used by {@link encodeXML}.
  * @param code - Code unit to test.
- * @returns Whether the unit is non-ASCII or one of the five XML special characters.
+ * @returns Whether the unit is non-ASCII, a C0 control XML does not allow,
+ * or one of the five XML special characters.
  */
 function isXmlEscapable(code: number): boolean {
     return (
         code >= 0x80 ||
+        (code < 32 && ((XML_CONTROL_BITSET_VALUE >>> code) & 1) === 1) ||
         (code >= 32 && code < 64 && ((XML_BITSET_VALUE >>> code) & 1) === 1)
     );
 }
@@ -88,14 +101,14 @@ export function encodeXML(input: string): string {
         if (out === undefined) out = input.substring(0, index);
         else if (last !== index) out += input.substring(last, index);
 
-        if (char < 64) {
+        if (char >= 32 && char < 64) {
             // Known replacement
             out += getEscape(char);
             last = index += 1;
             continue;
         }
 
-        // Non-ASCII: encode as numeric entity (handle surrogate pair)
+        // Control or non-ASCII: encode as numeric entity (handle surrogate pair)
         const cp = input.codePointAt(index)!;
         out += `&#${cp};`;
         if (cp !== char) index++; // Skip trailing surrogate

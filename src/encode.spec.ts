@@ -116,6 +116,11 @@ describe("encodeNonAsciiHTML", () => {
             "&lt;test&gt; #123! &uuml;berma&szlig;en",
         ));
 
+    it("should encode C0 controls that are not valid in HTML", () =>
+        expect(entities.encodeNonAsciiHTML("a\u0001b\u001Fc\t\n\r")).toBe(
+            "a&#1;b&#31;c\t\n\r",
+        ));
+
     it("should encode emojis", () =>
         expect(entities.encodeNonAsciiHTML("😄🍾🥳💥😇")).toBe(
             "&#128516;&#127870;&#129395;&#128165;&#128519;",

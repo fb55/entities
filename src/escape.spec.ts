@@ -91,6 +91,19 @@ describe("encodeXML scan", () => {
         );
     });
 
+    it("should encode C0 controls that are not valid in XML", () => {
+        // XML 1.0 allows only tab, line feed and carriage return below U+0020.
+        expect(entities.encodeXML("a\u0001b\u0008c\u000Bd\u000Ce\u001Ff")).toBe(
+            "a&#1;b&#8;c&#11;d&#12;e&#31;f",
+        );
+        expect(entities.encodeXML("\u0000\t\n\r")).toBe("\u0000\t\n\r");
+
+        // Also via the regex fallback, after a clean span past the window.
+        const span = "a".repeat(64);
+
+        expect(entities.encodeXML(`${span}\u0001`)).toBe(`${span}&#1;`);
+    });
+
     it("should not leak regex lastIndex between calls", () => {
         /*
          * `encodeXML` drives the module-level `xmlEncodeRegex` and sets its
