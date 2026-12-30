@@ -153,37 +153,36 @@ export default defineConfig({
             "no-ternary",
             "no-nested-ternary",
             "unicorn/no-nested-ternary",
-            "promise/avoid-new",
             "node/no-sync",
             "import/no-nodejs-modules",
         ),
-        // Async functions without `await` return their values and errors as promises.
-        ...off("require-await", "typescript/require-await"),
+        // The type-aware rule below also accepts functions that return a promise.
+        ...off("require-await"),
+        "typescript/require-await": "error",
         // Sizes, and orders that do not follow the code's structure.
         ...off(
-            "max-params",
             "max-statements",
             "max-lines",
             "max-lines-per-function",
-            "max-classes-per-file",
-            "unicorn/max-nested-calls",
             "sort-keys",
             "no-inline-comments",
             "init-declarations",
         ),
         // Keep branch-heavy decoder and generator logic inline.
-        ...off("max-depth", "curly", "no-multi-assign"),
-        // Oxfmt sorts imports, so a separate lint rule could conflict with it.
+        ...off("curly", "no-multi-assign"),
+        "import/consistent-type-specifier-style": [
+            "error",
+            "prefer-top-level-if-only-type-imports",
+        ],
+        // Contradicts oxfmt, which sorts the imports.
         ...off("sort-imports"),
-        // Preserve the module structure, export order, and type import style.
+        // The public API is named exports, declared where they are defined.
         ...off(
-            "import/consistent-type-specifier-style",
             "import/no-named-export",
-            "import/prefer-default-export",
             "import/group-exports",
             "import/exports-last",
         ),
-        // The formatter writes hex digits in lowercase.
+        // Contradicts oxfmt, which writes hex digits in lowercase.
         ...off("unicorn/number-literal-case"),
         // Keep existing substring calls in the scanners.
         ...off("unicorn/prefer-string-slice"),
@@ -197,19 +196,19 @@ export default defineConfig({
         ),
         // Method signatures are chosen for how they check and infer.
         ...off("typescript/method-signature-style"),
-        // Preserve existing constructor parameter properties and enum numbering.
-        ...off(
-            "typescript/parameter-properties",
-            "typescript/prefer-enum-initializers",
-        ),
-        // Tests: tables of cases, assertions in helpers, and `toBe(true)` (stricter than `toBeTruthy()`).
+        // The enums number their members in order.
+        ...off("typescript/prefer-enum-initializers"),
+        // Tests: tables of cases, and assertions in helpers.
         ...off(
             "vitest/prefer-expect-assertions",
             "vitest/no-conditional-in-test",
-            "vitest/no-importing-vitest-globals",
             "vitest/require-hook",
             "vitest/max-expects",
+            // Contradicts vitest/prefer-importing-vitest-globals.
+            "vitest/no-importing-vitest-globals",
+            // Contradicts vitest/valid-title.
             "vitest/prefer-describe-function-title",
+            // Contradict vitest/prefer-strict-boolean-matchers.
             "vitest/prefer-to-be-truthy",
             "vitest/prefer-to-be-falsy",
         ),
@@ -236,14 +235,9 @@ export default defineConfig({
             },
         },
         {
-            // The formatter preserves the generated literals as written.
-            files: ["src/generated/**"],
-            rules: off("import/no-anonymous-default-export"),
-        },
-        {
-            // Generator scripts use console output and document their purpose and data formats.
+            // The scripts document their purpose and data formats.
             files: ["scripts/*.ts"],
-            rules: off("no-console", "jsdoc/require-returns"),
+            rules: off("jsdoc/require-returns"),
         },
         {
             // Generators and fixtures treat an empty string as absent.
@@ -259,17 +253,11 @@ export default defineConfig({
             // Test tables use namespace imports, inferred mocks and concise assertion callbacks.
             files: ["**/*.spec.ts"],
             rules: off(
-                "typescript/explicit-function-return-type",
-                "typescript/explicit-module-boundary-types",
                 "typescript/strict-void-return",
                 "import/no-namespace",
-                "jsdoc/require-returns",
                 "vitest/require-mock-type-parameters",
-                "vitest/padding-around-test-blocks",
-                "vitest/no-hooks",
-                "vitest/require-top-level-describe",
+                // Contradicts vitest/prefer-called-times.
                 "vitest/prefer-called-once",
-                "vitest/prefer-called-times",
                 "vitest/no-conditional-expect",
             ),
         },

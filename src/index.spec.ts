@@ -124,6 +124,7 @@ describe("Astral entities", () => {
     );
 });
 
+// oxlint-disable-next-line vitest/require-top-level-describe -- A single test.
 it("should apply the HTML Windows-1252 C1 remap", () => {
     expect(entities.decodeHTML("&#x80;")).toBe("\u{20AC}");
 });

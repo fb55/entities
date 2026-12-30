@@ -15,6 +15,7 @@ import {
  * @param Decoder - The decoder class to use.
  * @param input - Full entity text, starting at the `&`.
  * @param chunkSize - Characters per write call.
+ * @returns The decoded text, and the number of consumed characters.
  */
 function streamEntity(
     Decoder: typeof HtmlEntityDecoder | typeof XmlEntityDecoder,
@@ -73,13 +74,15 @@ describe("Streaming entity decoders", () => {
         expect(decoder.write("amp", 0)).toBe(-1);
         expect(decoder.write("x".repeat(4096), 0)).toBe(4);
         expect(callback).toHaveBeenCalledExactlyOnceWith(38, 4);
-        expect(missingSemicolonAfterCharacterReference).toHaveBeenCalledOnce();
+        expect(missingSemicolonAfterCharacterReference).toHaveBeenCalledTimes(
+            1,
+        );
 
         decoder.startEntity(DecodingMode.Attribute);
 
         expect(decoder.write("amp", 0)).toBe(-1);
         expect(decoder.write("x".repeat(4096), 0)).toBe(0);
-        expect(callback).toHaveBeenCalledOnce();
+        expect(callback).toHaveBeenCalledTimes(1);
     });
 
     it.each([1, 4096])(

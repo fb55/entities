@@ -1,3 +1,5 @@
+/* oxlint-disable max-classes-per-file -- The two decoders share their states. */
+
 import {
     codePointToString,
     replaceCodePoint,
@@ -149,6 +151,7 @@ function findSlotHtml(text: string, start: number, length: number): number {
  * @param length - Length of the span.
  * @returns Whether the slot's packed middle characters match the input span.
  */
+// oxlint-disable-next-line max-params -- An object for the span would be allocated for each entity.
 function isMidMatchHtml(
     slot: number,
     text: string,
@@ -657,11 +660,13 @@ abstract class EntityDecoderBase {
          * @param codepoint - The decoded codepoint.
          * @param consumed - The number of bytes consumed by the decoder.
          */
+        // oxlint-disable-next-line typescript/parameter-properties -- A field declaration would repeat the type.
         protected readonly emitCodePoint: (
             cp: number,
             consumed: number,
         ) => void,
         /** An object that is used to produce errors. */
+        // oxlint-disable-next-line typescript/parameter-properties -- A field declaration would repeat the type.
         protected readonly errors?: EntityErrorProducer | undefined,
     ) {}
 
@@ -987,6 +992,7 @@ export class HtmlEntityDecoder extends EntityDecoderBase {
                     if (packed >= 0) {
                         const matchLength = packed & 7;
                         const next = input.charCodeAt(offset + matchLength);
+                        // oxlint-disable-next-line max-depth -- Attributes are the exception to the exception.
                         if (
                             this.decodeMode === DecodingMode.Attribute &&
                             isEntityInAttributeInvalidEnd(next)
