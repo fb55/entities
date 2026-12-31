@@ -50,9 +50,9 @@ function isXmlEscapable(code: number): boolean {
  * references, and all non-ASCII characters as numeric decimal references
  * (eg. `&#252;`).
  *
- * XML 1.0 forbids some characters, even as references. This function doesn't
- * remove them: control characters below U+0020 stay as they are, and U+FFFE,
- * U+FFFF and lone surrogates are encoded like other non-ASCII characters.
+ * XML 1.0 forbids some characters, even as references. Of these, control
+ * characters below U+0020 stay as they are, and U+FFFE, U+FFFF and lone
+ * surrogates are encoded like other non-ASCII characters.
  * @param input - Input string to encode.
  * @returns The input with named references for XML special characters and decimal references for non-ASCII characters.
  */
@@ -110,9 +110,7 @@ export function encodeXML(input: string): string {
 }
 
 /**
- * Encodes the XML special characters as named references, and all non-ASCII
- * characters as numeric decimal references (eg. `&#252;`). Control characters
- * that XML forbids stay as they are. This is the same function as `encodeXML`.
+ * Alias of {@link encodeXML}.
  *
  * Have a look at `escapeUTF8` if you want a more concise output at the expense
  * of reduced transportability.
