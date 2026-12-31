@@ -149,7 +149,7 @@ const xmlEscapeRegex = /["&'<>]/g;
 /**
  * Encodes the XML special characters (`"`, `&`, `'`, `<` and `>`) as named
  * references. All other characters stay as they are, including those that XML
- * forbids, such as most control characters.
+ * forbids, such as U+0000.
  *
  * Note that the output will be character-set dependent.
  * @param data - String to escape.
