@@ -9,7 +9,9 @@ import * as entities from "./decode.js";
  * Build a decode implementation backed by the streaming decoders, feeding entity
  * bodies in chunks of the given size (Infinity = all at once, 1 = char-by-char).
  * @param chunkSize - Number of characters per write call.
+ * @returns The decode functions.
  */
+// oxlint-disable-next-line typescript/explicit-function-return-type -- `DecoderImpl` is inferred from it.
 function makeStreamingImpl(chunkSize: number) {
     function decode(
         input: string,
@@ -541,6 +543,7 @@ describe("HtmlEntityDecoder", () => {
     >;
     let decoder: entities.HtmlEntityDecoder;
 
+    // oxlint-disable-next-line vitest/no-hooks -- Each test starts with new mocks.
     beforeEach(() => {
         callback = vi.fn<(cp: number, consumed: number) => void>();
         decoder = new entities.HtmlEntityDecoder(callback);
@@ -709,6 +712,7 @@ describe("HtmlEntityDecoder", () => {
             validateNumericCharacterReference: vi.fn(),
         };
 
+        // oxlint-disable-next-line vitest/no-hooks -- The tests share the error handlers, so each clears them first.
         beforeEach(() => {
             errorHandlers.missingSemicolonAfterCharacterReference.mockClear();
             errorHandlers.absenceOfDigitsInNumericCharacterReference.mockClear();

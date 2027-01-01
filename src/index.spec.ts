@@ -19,6 +19,10 @@ const levelDocuments = [
 ] as const;
 
 describe("Documents", () => {
+    it("should apply the HTML Windows-1252 C1 remap", () => {
+        expect(entities.decodeHTML("&#x80;")).toBe("\u{20AC}");
+    });
+
     it("preserves the numeric entity levels", () => {
         expect(entities.EntityLevel.XML).toBe(0);
         expect(entities.EntityLevel.HTML).toBe(1);
@@ -122,10 +126,6 @@ describe("Astral entities", () => {
     it.each(astralSpecial)(String.raw`should decode special \u%s`, (c, value) =>
         expect(entities.decode(`&#x${c};`)).toBe(value),
     );
-});
-
-it("should apply the HTML Windows-1252 C1 remap", () => {
-    expect(entities.decodeHTML("&#x80;")).toBe("\u{20AC}");
 });
 
 describe("Escape", () => {

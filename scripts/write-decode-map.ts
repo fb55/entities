@@ -288,4 +288,5 @@ const legacyNames = new Set(Object.keys(legacyMap));
 const htmlData = buildDecodeData(entityMap, legacyNames);
 writeDataModule("decode-data-html.ts", "htmlDecodeData", htmlData);
 
+// oxlint-disable-next-line no-console -- Report to the caller.
 console.log("Done!");

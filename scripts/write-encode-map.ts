@@ -21,6 +21,7 @@ export default ${JSON.stringify(serialized)};
 `,
 );
 
+// oxlint-disable-next-line no-console -- Report to the caller.
 console.log(`Done!  Data: ${serialized.length} chars`);
 
 /**
