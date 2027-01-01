@@ -178,8 +178,10 @@ export default defineConfig({
         ],
         // Contradicts oxfmt, which sorts the imports.
         ...off("sort-imports"),
-        // The public API is named exports, declared where they are defined.
+        // The API is named exports, declared where they are defined, and generated
+        // data is a default export.
         ...off(
+            "import/no-anonymous-default-export",
             "import/no-named-export",
             "import/prefer-default-export",
             "import/group-exports",
@@ -236,11 +238,6 @@ export default defineConfig({
                     },
                 ],
             },
-        },
-        {
-            // The formatter preserves the generated literals as written.
-            files: ["src/generated/**"],
-            rules: off("import/no-anonymous-default-export"),
         },
         {
             // The scripts document their purpose and data formats.
