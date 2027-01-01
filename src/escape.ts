@@ -49,10 +49,6 @@ function isXmlEscapable(code: number): boolean {
  * Encodes the XML special characters (`"`, `&`, `'`, `<` and `>`) as named
  * references, and all non-ASCII characters as numeric decimal references
  * (eg. `&#252;`).
- *
- * XML 1.0 forbids some characters, even as references. Of these, control
- * characters below U+0020 stay as they are, and U+FFFE, U+FFFF and lone
- * surrogates are encoded like other non-ASCII characters.
  * @param input - Input string to encode.
  * @returns The input with named references for XML special characters and decimal references for non-ASCII characters.
  */
@@ -146,8 +142,7 @@ function escapeWithRegex(re: RegExp, data: string): string {
 const xmlEscapeRegex = /["&'<>]/g;
 /**
  * Encodes the XML special characters (`"`, `&`, `'`, `<` and `>`) as named
- * references. All other characters stay as they are, including those that XML
- * forbids, such as U+0000.
+ * references.
  *
  * Note that the output will be character-set dependent.
  * @param data - String to escape.
