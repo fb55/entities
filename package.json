@@ -1,6 +1,6 @@
 {
     "name": "entities",
-    "version": "9.0.0",
+    "version": "9.0.1",
     "description": "Encode & decode XML and HTML entities with ease & speed",
     "keywords": [
         "entity decoder",
