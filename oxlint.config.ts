@@ -181,6 +181,7 @@ export default defineConfig({
         // The public API is named exports, declared where they are defined.
         ...off(
             "import/no-named-export",
+            "import/prefer-default-export",
             "import/group-exports",
             "import/exports-last",
         ),
@@ -235,6 +236,11 @@ export default defineConfig({
                     },
                 ],
             },
+        },
+        {
+            // The formatter preserves the generated literals as written.
+            files: ["src/generated/**"],
+            rules: off("import/no-anonymous-default-export"),
         },
         {
             // The scripts document their purpose and data formats.

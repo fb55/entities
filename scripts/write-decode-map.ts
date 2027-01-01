@@ -276,7 +276,6 @@ function writeDataModule(
  */
 // Keep the serialized array in the generator's single-line layout.
 // oxfmt-ignore
-// oxlint-disable-next-line import/prefer-default-export -- The decoder imports it by name.
 export const ${exportName}: readonly [string, string] = ${serialized};
 `;
     writeFileSync(

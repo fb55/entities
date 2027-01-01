@@ -17,7 +17,6 @@ writeFileSync(
     new URL("../src/generated/encode-html.ts", import.meta.url),
     `// Generated using scripts/write-encode-map.ts
 
-// oxlint-disable-next-line import/no-anonymous-default-export -- The encoder names it on import.
 export default ${JSON.stringify(serialized)};
 `,
 );
